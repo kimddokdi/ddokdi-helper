@@ -169,6 +169,13 @@
       border-radius: 999px; transition: width .35s ease;
     }
     .prog-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11.3px; color: var(--faint); letter-spacing: -0.01em; }
+    .save-note {
+      display: flex; align-items: flex-start; gap: 5px;
+      margin: 10px 0 0; font-size: 11.5px; line-height: 1.5;
+      color: var(--muted); letter-spacing: -0.01em;
+    }
+    .save-note .dot { color: var(--primary); font-weight: 800; }
+    .save-note b { color: var(--accent); font-weight: 700; }
     .actions { display: flex; gap: 8px; margin-top: 14px; }
     .btn-ghost {
       flex: 1; height: 42px; border-radius: 12px;
@@ -379,6 +386,10 @@
       <span id="pct">0%</span>
       <span id="shown"></span>
     </div>
+    <p class="save-note">
+      <span class="dot" aria-hidden="true">·</span>
+      <span>인스타 앱 대신 <b>사파리·크롬</b>으로 열면 체크가 계속 남아요</span>
+    </p>
     <div class="actions">
       <button class="btn-ghost" id="btn-copy" type="button">📋 텍스트 복사</button>
       <button class="btn-ghost" id="btn-reset" type="button">↺ 체크 초기화</button>
