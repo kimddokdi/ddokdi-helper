@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>임신 중 적정 체중 증가 계산기 | 김똑디</title>
   <meta name="description" content="출산예정일만 넣으면 지금 임신 주수와 BMI별 권장 체중 증가 범위를 한눈에. 내 곡선 위에 지금 위치가 찍히는 임신 적정체중 계산기 (IOM 2009 기준)." />
-  <meta name="theme-color" content="#fff5f2" />
+  <meta name="theme-color" content="#fdf2f8" />
   <meta property="og:title" content="임신 중 적정 체중 증가 계산기 | 김똑디" />
   <meta property="og:description" content="출산예정일만 넣으면 지금 몇 주인지 자동으로 계산되고, 내 BMI 곡선 위에 지금 위치가 찍혀요. 임신 전 BMI 4단계별 권장 증가 범위를 그래프로 확인하세요." />
   <meta property="og:url" content="https://kimddokdi.github.io/ddokdi-helper/weight/" />
@@ -13,15 +13,15 @@
   <meta property="og:site_name" content="김똑디" />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f06449'/%3E%3Ctext x='32' y='45' font-size='36' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%99%A5%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ec4899'/%3E%3Ctext x='32' y='45' font-size='36' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%99%A5%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f2f4f6;
       --card: #ffffff;
-      --primary: #f06449;
-      --primary-soft: #fff5f2;
-      --accent: #c2412a;
-      --graph: #f06449;
+      --primary: #ec4899;
+      --primary-soft: #fdf2f8;
+      --accent: #be185d;
+      --graph: #ec4899;
       --green: #0d9c6b;
       --green-soft: #e4f7ef;
       --warn: #b45309;
@@ -32,7 +32,7 @@
       --border: #e5e8eb;
       --radius: 20px;
       --shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
-      --result-bg: linear-gradient(135deg, #f06449 0%, #d14427 100%);
+      --result-bg: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
       --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
     }
 
@@ -112,7 +112,7 @@
       outline: none; transition: border-color .15s, box-shadow .15s;
     }
     .input::placeholder { color: #b0b8c1; font-weight: 500; }
-    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(240,100,73,.12); }
+    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(236,72,153,.12); }
     .input[type="number"]::-webkit-outer-spin-button,
     .input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
     .input[type="number"] { -moz-appearance: textfield; }
@@ -152,7 +152,7 @@
       border-radius: var(--radius);
       padding: 20px 18px 18px;
       margin-bottom: 14px;
-      box-shadow: 0 8px 22px rgba(240, 100, 73, 0.20);
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.20);
       position: relative; overflow: hidden;
     }
     .hero::after {
@@ -255,14 +255,14 @@
       padding: 14px 10px; cursor: pointer; display: flex; align-items: center;
       justify-content: center; gap: 6px;
     }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(240,100,73,.24); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(236,72,153,.24); }
     .btn-ghost { background: #f2f4f6; color: #4e5968; }
     .btn:active { transform: scale(.985); opacity: .92; }
 
     /* FOOTER / MORE */
     .more {
-      background: linear-gradient(140deg, #fff5f2 0%, #ffffff 70%);
-      border: 1px solid #ffe1d8; border-radius: var(--radius);
+      background: linear-gradient(140deg, #fdf2f8 0%, #ffffff 70%);
+      border: 1px solid #fce7f3; border-radius: var(--radius);
       padding: 17px 16px 16px; margin-bottom: 8px;
     }
     .more-title { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
@@ -273,7 +273,7 @@
       background: var(--primary); color: #fff;
       font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
       text-decoration: none; border-radius: 14px; padding: 13px 16px;
-      box-shadow: 0 4px 12px rgba(240, 100, 73, 0.22);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.22);
     }
     .more-btn:active { transform: translateY(1px); opacity: 0.92; }
     .more-btn { white-space: nowrap; }
@@ -648,8 +648,8 @@
 
     p.push('<defs>'
       + '<linearGradient id="myfill" x1="0" y1="0" x2="0" y2="1">'
-      + '<stop offset="0" stop-color="#f06449" stop-opacity="0.26"/>'
-      + '<stop offset="1" stop-color="#f06449" stop-opacity="0.03"/>'
+      + '<stop offset="0" stop-color="#ec4899" stop-opacity="0.26"/>'
+      + '<stop offset="1" stop-color="#ec4899" stop-opacity="0.03"/>'
       + '</linearGradient>'
       + '</defs>');
 
@@ -684,12 +684,12 @@
     // 내 밴드
     if (mine) {
       p.push('<path d="' + bandPath(mine, 4) + '" fill="url(#myfill)"/>');
-      p.push('<path d="' + linePath(mine, 'hi', 4) + '" fill="none" stroke="#f06449" stroke-width="2.2" stroke-linecap="round"/>');
-      p.push('<path d="' + linePath(mine, 'lo', 4) + '" fill="none" stroke="#f06449" stroke-width="2.2" stroke-linecap="round"/>');
+      p.push('<path d="' + linePath(mine, 'hi', 4) + '" fill="none" stroke="#ec4899" stroke-width="2.2" stroke-linecap="round"/>');
+      p.push('<path d="' + linePath(mine, 'lo', 4) + '" fill="none" stroke="#ec4899" stroke-width="2.2" stroke-linecap="round"/>');
       // 40주 총량 라벨
       var t = BANDS[mine].total;
       var midY = (cyv(t[1]) + cyv(t[0])) / 2;
-      p.push('<text x="' + (cx(40) - 3) + '" y="' + (midY + 3.4).toFixed(2) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="#c2412a">'
+      p.push('<text x="' + (cx(40) - 3) + '" y="' + (midY + 3.4).toFixed(2) + '" text-anchor="end" font-size="9.5" font-weight="700" fill="#be185d">'
         + t[0] + '~' + t[1] + 'kg</text>');
     }
 
@@ -703,12 +703,12 @@
       var pw = Math.max(4, Math.min(40, d.w));
       var px = cx(pw), py = cyv(Math.max(0, Math.min(20, d.gain)));
       p.push('<line x1="' + px.toFixed(2) + '" y1="' + CH.T + '" x2="' + px.toFixed(2) + '" y2="' + cyv(0).toFixed(2)
-        + '" stroke="#f06449" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5"/>');
-      p.push('<circle cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="9" fill="#f06449" opacity="0.16">'
+        + '" stroke="#ec4899" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5"/>');
+      p.push('<circle cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="9" fill="#ec4899" opacity="0.16">'
         + '<animate attributeName="r" values="8;13;8" dur="2.6s" repeatCount="indefinite"/>'
         + '<animate attributeName="opacity" values="0.2;0.05;0.2" dur="2.6s" repeatCount="indefinite"/>'
         + '</circle>');
-      p.push('<circle cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="5.2" fill="#f06449" stroke="#ffffff" stroke-width="2.4"/>');
+      p.push('<circle cx="' + px.toFixed(2) + '" cy="' + py.toFixed(2) + '" r="5.2" fill="#ec4899" stroke="#ffffff" stroke-width="2.4"/>');
 
       var label = '지금 ' + signed(d.gain) + 'kg';
       var lw = textW(label, 10) + 16;
@@ -724,8 +724,8 @@
     // 호버 레이어
     p.push('<g id="hover" opacity="0">'
       + '<line id="hv-line" x1="0" y1="' + CH.T + '" x2="0" y2="' + cyv(0).toFixed(2) + '" stroke="#8b95a1" stroke-width="1" stroke-dasharray="3 3"/>'
-      + '<circle id="hv-hi" r="3.4" fill="#ffffff" stroke="#f06449" stroke-width="2"/>'
-      + '<circle id="hv-lo" r="3.4" fill="#ffffff" stroke="#f06449" stroke-width="2"/>'
+      + '<circle id="hv-hi" r="3.4" fill="#ffffff" stroke="#ec4899" stroke-width="2"/>'
+      + '<circle id="hv-lo" r="3.4" fill="#ffffff" stroke="#ec4899" stroke-width="2"/>'
       + '<rect id="hv-box" x="0" y="0" width="10" height="20" rx="6" fill="#191f28" opacity="0.94"/>'
       + '<text id="hv-txt" x="0" y="0" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff"></text>'
       + '</g>');
@@ -995,9 +995,9 @@
     var bt = '@ddokdi.kim';
     var btw = g.measureText(bt).width;
     rr(g, 116, 116, btw + 44, 54, 27);
-    g.fillStyle = '#fff5f2';
+    g.fillStyle = '#fdf2f8';
     g.fill();
-    g.fillStyle = '#c2412a';
+    g.fillStyle = '#be185d';
     g.textBaseline = 'middle';
     g.fillText(bt, 138, 145);
 
@@ -1018,11 +1018,11 @@
 
     // 배지
     var badgeTxt = '체중을 기록해 보세요';
-    var badgeFg = '#c2412a', badgeBg = '#fff5f2';
+    var badgeFg = '#be185d', badgeBg = '#fdf2f8';
     if (d.verdict === 'in') { badgeTxt = '권장 범위 안이에요'; badgeFg = '#0d9c6b'; badgeBg = '#e4f7ef'; }
     else if (d.verdict === 'over') { badgeTxt = '권장 상한보다 +' + f1(d.gain - (d.w < 13 ? 2 : d.hi)) + 'kg'; badgeFg = '#b45309'; badgeBg = '#fef3c7'; }
     else if (d.verdict === 'under') { badgeTxt = '권장 하한보다 −' + f1(d.lo - d.gain) + 'kg'; badgeFg = '#b45309'; badgeBg = '#fef3c7'; }
-    else if (d.verdict === 'first') { badgeTxt = '1분기에는 0.5~2kg이 일반적'; badgeFg = '#c2412a'; badgeBg = '#fff5f2'; }
+    else if (d.verdict === 'first') { badgeTxt = '1분기에는 0.5~2kg이 일반적'; badgeFg = '#be185d'; badgeBg = '#fdf2f8'; }
 
     g.font = '800 32px ' + FONT;
     var bw = g.measureText(badgeTxt).width;
@@ -1090,12 +1090,12 @@
       for (w2 = 40; w2 >= 4; w2 -= 0.5) { v2 = rangeAt(w2, d.band)[0]; g.lineTo(gx(w2), gy(v2)); }
       g.closePath();
       var grd = g.createLinearGradient(0, GY, 0, GY + GH);
-      grd.addColorStop(0, 'rgba(240,100,73,0.26)');
-      grd.addColorStop(1, 'rgba(240,100,73,0.03)');
+      grd.addColorStop(0, 'rgba(236,72,153,0.26)');
+      grd.addColorStop(1, 'rgba(236,72,153,0.03)');
       g.fillStyle = grd;
       g.fill();
 
-      g.strokeStyle = '#f06449';
+      g.strokeStyle = '#ec4899';
       g.lineWidth = 5;
       g.lineCap = 'round';
       ['hi', 'lo'].forEach(function (e) {
@@ -1111,13 +1111,13 @@
     if (d.gain != null && d.w >= 0) {
       var pwx = gx(Math.max(4, Math.min(40, d.w)));
       var pwy = gy(Math.max(0, Math.min(20, d.gain)));
-      g.strokeStyle = 'rgba(240,100,73,0.55)';
+      g.strokeStyle = 'rgba(236,72,153,0.55)';
       g.lineWidth = 3;
       g.setLineDash([8, 8]);
       g.beginPath(); g.moveTo(pwx, GY); g.lineTo(pwx, GY + GH); g.stroke();
       g.setLineDash([]);
-      g.beginPath(); g.arc(pwx, pwy, 22, 0, Math.PI * 2); g.fillStyle = 'rgba(240,100,73,0.16)'; g.fill();
-      g.beginPath(); g.arc(pwx, pwy, 12, 0, Math.PI * 2); g.fillStyle = '#f06449'; g.fill();
+      g.beginPath(); g.arc(pwx, pwy, 22, 0, Math.PI * 2); g.fillStyle = 'rgba(236,72,153,0.16)'; g.fill();
+      g.beginPath(); g.arc(pwx, pwy, 12, 0, Math.PI * 2); g.fillStyle = '#ec4899'; g.fill();
       g.strokeStyle = '#ffffff'; g.lineWidth = 5; g.stroke();
     }
 

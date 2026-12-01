@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>임신 주수별 할 일 플랜 | 김똑디</title>
   <meta name="description" content="임신 4주부터 출산 직후까지, 주수별로 챙겨야 할 병원·검사, 지원금·행정, 준비물을 한눈에 보는 로드맵. 예정일을 넣으면 지금 내 시기와 D-day가 표시되고, 체크한 항목은 이 기기에 저장돼요." />
-  <meta name="theme-color" content="#fff5f2" />
+  <meta name="theme-color" content="#fdf2f8" />
   <meta property="og:title" content="임신 주수별 할 일 플랜 | 김똑디" />
   <meta property="og:description" content="4주부터 출산 직후까지 챙길 일을 한 장에. 예정일을 넣으면 지금 내 시기와 D-day가 딱 표시되고, 체크하면서 진행률을 볼 수 있어요." />
   <meta property="og:url" content="https://kimddokdi.github.io/ddokdi-helper/plan/" />
@@ -13,14 +13,14 @@
   <meta property="og:site_name" content="김똑디" />
   <meta property="og:locale" content="ko_KR" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f06449'/%3E%3Ctext x='32' y='45' font-size='36' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%99%A5%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ec4899'/%3E%3Ctext x='32' y='45' font-size='36' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%99%A5%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f2f4f6;
       --card: #ffffff;
-      --primary: #f06449;
-      --primary-soft: #fff5f2;
-      --accent: #c2412a;
+      --primary: #ec4899;
+      --primary-soft: #fdf2f8;
+      --accent: #be185d;
       --green: #0d9c6b;
       --green-soft: #e4f7ef;
       --warn: #b45309;
@@ -90,7 +90,7 @@
       appearance: none; -webkit-appearance: none;
       outline: none; transition: border-color .15s, box-shadow .15s;
     }
-    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(240,100,73,.12); }
+    .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(236,72,153,.12); }
     .input[type="date"] { line-height: 48px; }
     .input[type="date"]::-webkit-date-and-time-value { text-align: left; }
     .input[type="date"]::-webkit-calendar-picker-indicator { opacity: .45; }
@@ -107,12 +107,12 @@
 
     /* ---------- hero (지금 내 시기) ---------- */
     .hero {
-      background: linear-gradient(135deg, #f06449 0%, #d14427 100%);
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
       color: #fff;
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 12px;
-      box-shadow: 0 8px 22px rgba(240, 100, 73, 0.20);
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.20);
       position: relative; overflow: hidden;
     }
     .hero::after {
@@ -165,7 +165,7 @@
     .bar { height: 10px; background: #eef1f4; border-radius: 999px; overflow: hidden; }
     .bar i {
       display: block; height: 100%; width: 0;
-      background: linear-gradient(90deg, #f06449 0%, #d14427 100%);
+      background: linear-gradient(90deg, #ec4899 0%, #db2777 100%);
       border-radius: 999px; transition: width .35s ease;
     }
     .prog-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11.3px; color: var(--faint); letter-spacing: -0.01em; }
@@ -216,8 +216,8 @@
       transition: border-color .2s, box-shadow .2s;
     }
     .phase.now {
-      border-color: rgba(240,100,73,.5);
-      box-shadow: 0 0 0 3px rgba(240,100,73,.10), 0 8px 20px rgba(240,100,73,.10);
+      border-color: rgba(236,72,153,.5);
+      box-shadow: 0 0 0 3px rgba(236,72,153,.10), 0 8px 20px rgba(236,72,153,.10);
     }
     .phase.hide { display: none; }
     .phase-head { display: flex; align-items: flex-start; gap: 9px; padding: 0 2px 12px; border-bottom: 1px solid #f2f4f6; margin-bottom: 2px; flex-wrap: wrap; }
@@ -268,7 +268,7 @@
     }
     .item.now .wk { background: var(--primary); color: #fff; }
     .chip { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; letter-spacing: -0.01em; }
-    .chip.exam { background: #fff5f2; color: #c2412a; }
+    .chip.exam { background: #fdf2f8; color: #be185d; }
     .chip.admin { background: var(--green-soft); color: #0b7f57; }
     .chip.prep { background: #fff4e6; color: #a9650d; }
     .chip.key { background: var(--warn-soft); color: var(--warn); }
@@ -284,7 +284,7 @@
     .item.done .d { color: #c3cad2; }
     .item.flash { animation: flash 1.2s ease; }
     @keyframes flash {
-      0% { background: rgba(240,100,73,.16); }
+      0% { background: rgba(236,72,153,.16); }
       100% { background: transparent; }
     }
 
@@ -299,8 +299,8 @@
 
     /* ---------- 더 많은 정보 ---------- */
     .more {
-      background: linear-gradient(140deg, #fff5f2 0%, #ffffff 70%);
-      border: 1px solid #ffe1d8; border-radius: 18px;
+      background: linear-gradient(140deg, #fdf2f8 0%, #ffffff 70%);
+      border: 1px solid #fce7f3; border-radius: 18px;
       padding: 17px 16px 16px; margin: 4px 0 6px;
     }
     .more-title { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
@@ -311,7 +311,7 @@
       background: var(--primary); color: #fff;
       font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
       text-decoration: none; border-radius: 14px; padding: 13px 16px;
-      box-shadow: 0 4px 12px rgba(240, 100, 73, 0.22);
+      box-shadow: 0 4px 12px rgba(236, 72, 153, 0.22);
     }
     .more-btn:active { transform: translateY(1px); opacity: 0.92; }
     .more-btn { white-space: nowrap; }
