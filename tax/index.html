@@ -50,13 +50,6 @@
 
     header { margin-bottom: 16px; }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .top-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
-    .top-link {
-      font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: none;
-      background: #fff; border: 1px solid var(--border); border-radius: 999px;
-      padding: 5px 9px; white-space: nowrap; letter-spacing: -0.02em; flex: none;
-    }
-    .top-link b { color: #c2c9d2; font-weight: 700; margin-left: 1px; }
     .brand {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--primary-soft); color: var(--accent);
@@ -301,25 +294,26 @@
     }
     .link-btn:active { opacity: .7; }
 
-    /* FOOTER / NEXT */
-    .next-card {
-      display: flex; align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 15px 16px; margin-bottom: 10px; text-decoration: none; color: inherit;
-      box-shadow: var(--shadow);
+    /* FOOTER / MORE */
+    .more {
+      background: linear-gradient(140deg, #e8f3ff 0%, #ffffff 70%);
+      border: 1px solid #dbe9ff; border-radius: var(--radius);
+      padding: 17px 16px 16px; margin-bottom: 10px;
     }
-    .next-icon {
-      width: 40px; height: 40px; border-radius: 13px; background: var(--primary-soft);
-      display: flex; align-items: center; justify-content: center; font-size: 19px; flex: none;
+    .more-title { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .more-desc { font-size: 12.2px; color: #4e5968; line-height: 1.72; margin: 7px 0 13px; letter-spacing: -0.01em; }
+    .more-desc b { color: var(--accent); font-weight: 800; }
+    .more-btn {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--primary); color: #fff;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+      text-decoration: none; border-radius: 14px; padding: 13px 16px;
+      box-shadow: 0 4px 12px rgba(49, 130, 246, 0.22);
     }
-    .next-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; }
-    .next-sub { font-size: 11.5px; color: var(--faint); margin-top: 1px; letter-spacing: -0.01em; }
-    .next-arrow { margin-left: auto; color: #c2c9d2; font-size: 18px; font-weight: 700; }
+    .more-btn:active { transform: translateY(1px); opacity: 0.92; }
 
     footer { text-align: center; padding: 10px 4px 10px; }
     footer .handle { font-size: 12.5px; font-weight: 800; color: var(--accent); text-decoration: none; letter-spacing: -0.01em; }
-    footer .fnav { margin: 8px 0 9px; font-size: 11.5px; color: var(--muted); letter-spacing: -0.01em; }
-    footer .fnav a { color: var(--accent); font-weight: 700; text-decoration: none; }
     footer .src { font-size: 11px; color: var(--faint); margin-top: 6px; line-height: 1.7; letter-spacing: -0.01em; }
 
     .disclaimer {
@@ -348,10 +342,6 @@
   <header>
     <div class="top-row">
       <a class="brand" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">🧾 @ddokdi.kim</a>
-      <div class="top-links">
-        <a class="top-link" href="../weight/">체중 계산기 <b>›</b></a>
-        <a class="top-link" href="../">산후도우미 <b>›</b></a>
-      </div>
     </div>
     <h1>임산부 2026 연말정산 30초 진단기</h1>
     <p class="subtitle">출산 전이라도 <b>올해 낸 병원비</b>는 돌려받을 수 있어요. 문턱을 넘었는지부터 확인해 보세요.</p>
@@ -489,29 +479,15 @@
     <p>계산에는 본인·배우자 의료비만 반영했어요. 배우자·부양가족 일반 의료비는 연 700만원 한도가 있고, 미숙아·선천성이상아(20%)는 따로 계산돼요. 영양제(건강기능식품)와 미용 목적 시술은 의료비 공제 대상이 아니에요.</p>
   </section>
 
-  <!-- 8. 다음 도구 -->
-  <a class="next-card" href="../weight/">
-    <div class="next-icon">🤰</div>
-    <div>
-      <div class="next-title">임신 중 적정 체중 증가 계산기</div>
-      <div class="next-sub">예정일만 넣으면 지금 주수·권장 범위</div>
-    </div>
-    <div class="next-arrow">›</div>
-  </a>
-  <a class="next-card" href="../">
-    <div class="next-icon">🍼</div>
-    <div>
-      <div class="next-title">친정엄마 산후도우미 계산기</div>
-      <div class="next-sub">출산 후 지원금·본인부담금 30초 계산</div>
-    </div>
-    <div class="next-arrow">›</div>
-  </a>
+  <!-- 8. 더 많은 정보 -->
+  <section class="more">
+    <div class="more-title">더 많은 출산·육아 정보</div>
+    <p class="more-desc">준비물·지원금·검사 일정처럼 자세히 정리한 글은 <b>네이버 블로그</b>에, 짧은 팁과 새 소식은 <b>인스타그램</b>에 올리고 있어요. 블로그는 네이버에서 <b>‘김똑디’</b>를 검색하면 찾을 수 있어요.</p>
+    <a class="more-btn" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">인스타그램 @ddokdi.kim 바로가기 ›</a>
+  </section>
 
   <footer>
     <a class="handle" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">@ddokdi.kim</a>
-    <div class="fnav">
-      <a href="../weight/">임신 체중 계산기</a> · <a href="../">산후도우미 계산기</a>
-    </div>
     <div class="src">
       소득세법 §59의4 · 시행령 §118의5 · 조세특례제한법 §92 · 국세청 연말정산 안내 기준<br />
       계산기는 참고용이며 세무 자문이 아니에요.

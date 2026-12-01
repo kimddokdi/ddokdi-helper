@@ -51,12 +51,6 @@
 
     header { margin-bottom: 16px; }
     .top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .top-link {
-      font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: none;
-      background: #fff; border: 1px solid var(--border); border-radius: 999px;
-      padding: 5px 10px; white-space: nowrap; letter-spacing: -0.02em; flex: none;
-    }
-    .top-link b { color: #c2c9d2; font-weight: 700; margin-left: 2px; }
     .brand {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--primary-soft); color: var(--accent);
@@ -265,20 +259,23 @@
     .btn-ghost { background: #f2f4f6; color: #4e5968; }
     .btn:active { transform: scale(.985); opacity: .92; }
 
-    /* FOOTER / NEXT */
-    .next-card {
-      display: flex; align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 15px 16px; margin-bottom: 14px; text-decoration: none; color: inherit;
-      box-shadow: var(--shadow);
+    /* FOOTER / MORE */
+    .more {
+      background: linear-gradient(140deg, #e8f3ff 0%, #ffffff 70%);
+      border: 1px solid #dbe9ff; border-radius: var(--radius);
+      padding: 17px 16px 16px; margin-bottom: 8px;
     }
-    .next-icon {
-      width: 40px; height: 40px; border-radius: 13px; background: var(--primary-soft);
-      display: flex; align-items: center; justify-content: center; font-size: 19px; flex: none;
+    .more-title { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .more-desc { font-size: 12.2px; color: #4e5968; line-height: 1.72; margin: 7px 0 13px; letter-spacing: -0.01em; }
+    .more-desc b { color: var(--accent); font-weight: 800; }
+    .more-btn {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--primary); color: #fff;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+      text-decoration: none; border-radius: 14px; padding: 13px 16px;
+      box-shadow: 0 4px 12px rgba(49, 130, 246, 0.22);
     }
-    .next-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; }
-    .next-sub { font-size: 11.5px; color: var(--faint); margin-top: 1px; letter-spacing: -0.01em; }
-    .next-arrow { margin-left: auto; color: #c2c9d2; font-size: 18px; font-weight: 700; }
+    .more-btn:active { transform: translateY(1px); opacity: 0.92; }
 
     footer { text-align: center; padding: 6px 4px 10px; }
     footer .handle { font-size: 12.5px; font-weight: 800; color: var(--accent); text-decoration: none; letter-spacing: -0.01em; }
@@ -331,7 +328,6 @@
   <header>
     <div class="top-row">
       <a class="brand" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">🤰 @ddokdi.kim</a>
-      <a class="top-link" href="../">산후도우미 계산기 <b>›</b></a>
     </div>
     <h1>임신 중 적정 체중 증가 계산기</h1>
     <p class="subtitle">출산예정일만 넣으면 <b>지금 몇 주인지</b> 자동으로 계산되고, 내 BMI 곡선 위에 지금 위치가 찍혀요.</p>
@@ -433,15 +429,11 @@
     <b>IOM(미국 의학한림원) 권고를 주수별로 환산한 단태아 참고 범위</b>이며, 쌍둥이·임신성 당뇨 등 개인 상태는 담당 산부인과 진료를 우선해 주세요. 이 계산기는 진단이 아니에요. 임신 중 감량은 권장되지 않고, 한 주에 0.5kg 이상 갑자기 늘거나 붓기·두통·시야 흐림이 있으면 진료에서 확인하세요.
   </section>
 
-  <!-- 7. 다음 도구 / 브랜딩 -->
-  <a class="next-card" href="../">
-    <div class="next-icon">🍼</div>
-    <div>
-      <div class="next-title">친정엄마 산후도우미 계산기</div>
-      <div class="next-sub">출산 후 지원금·본인부담금 30초 계산</div>
-    </div>
-    <div class="next-arrow">›</div>
-  </a>
+  <section class="more">
+    <div class="more-title">더 많은 출산·육아 정보</div>
+    <p class="more-desc">준비물·지원금·검사 일정처럼 자세히 정리한 글은 <b>네이버 블로그</b>에, 짧은 팁과 새 소식은 <b>인스타그램</b>에 올리고 있어요. 블로그는 네이버에서 <b>‘김똑디’</b>를 검색하면 찾을 수 있어요.</p>
+    <a class="more-btn" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">인스타그램 @ddokdi.kim 바로가기 ›</a>
+  </section>
 
   <footer>
     <a class="handle" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">@ddokdi.kim</a>

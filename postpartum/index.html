@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>친정엄마 산후도우미 30초 계산기 &amp; 가이드 | 김똑디</title>
+  <meta name="description" content="2026 보건복지부 지침 기준 · 예상 급여와 정부지원금, 본인부담금을 30초 만에 계산해 보세요." />
+  <meta property="og:title" content="친정엄마 산후도우미 30초 계산기 &amp; 핵심 가이드 | 김똑디" />
+  <meta property="og:description" content="2026 보건복지부 지침 기준 · 예상 급여와 정부지원금, 본인부담금을 30초 만에 계산해 보세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kimddokdi.github.io/ddokdi-helper/postpartum/" />
+  <style>
+    :root {
+      --bg: #f2f4f6;
+      --card: #ffffff;
+      --primary: #3182f6;
+      --primary-soft: #e8f3ff;
+      --accent: #1b64da;
+      --accent-soft: #e8f3ff;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --text: #191f28;
+      --muted: #6b7684;
+      --border: #e5e8eb;
+      --radius: 20px;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+      --result-bg: linear-gradient(135deg, #3182f6 0%, #1b64da 100%);
+      --result-text: #ffffff;
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 56px;
+    }
+
+    .wrap { max-width: 480px; margin: 0 auto; padding: 24px 16px 18px; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-soft); color: var(--primary);
+      font-weight: 700; font-size: 12px; padding: 5px 11px;
+      border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { font-size: 22px; line-height: 1.32; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .subtitle { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--primary-soft); padding: 5px; border-radius: calc(var(--radius) * 0.8);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: none; background: transparent; padding: 10px 4px;
+      border-radius: calc(var(--radius) * 0.6); font-size: 12.5px; font-weight: 700;
+      color: var(--muted); cursor: pointer; font-family: inherit;
+      letter-spacing: -0.02em; white-space: nowrap;
+    }
+    @media (max-width: 430px) {
+      .tab-btn { font-size: 12px; padding: 10px 2px; }
+      .tab-btn .tab-em { display: none; }
+    }
+    @media (max-width: 360px) {
+      .tab-btn { font-size: 11px; }
+    }
+    .tab-btn.active {
+      background: var(--card); color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .label {
+      font-size: 13px; font-weight: 700; color: var(--text);
+      margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+    }
+    .step-num {
+      display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center;
+      background: var(--primary); color: #fff; border-radius: 50%; font-size: 11px;
+    }
+    .choices { display: grid; gap: 8px; }
+    .choices.cols-2 { grid-template-columns: 1fr 1fr; }
+    .choices.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+    .choices.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .fine { font-size: 11.5px; color: var(--muted); margin: 12px 0 0; line-height: 1.6; }
+    .fine strong { color: var(--warn); }
+    .choice {
+      border: 1.5px solid var(--border); background: transparent;
+      border-radius: calc(var(--radius) * 0.72); padding: 11px 10px;
+      text-align: left; cursor: pointer; font-family: inherit;
+    }
+    .choice.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .choice-title { font-size: 13.5px; font-weight: 700; color: var(--text); display: block; }
+    .choice-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; display: block; }
+
+    .result-box {
+      background: var(--result-bg);
+      color: var(--result-text);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(49, 130, 246, 0.18);
+    }
+    .result-badge {
+      display: inline-block; background: rgba(255,255,255,0.2);
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .result-main-label { font-size: 13px; opacity: 0.92; }
+    .result-main-val { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 4px; }
+    .result-sub { font-size: 12.5px; opacity: 0.9; margin-bottom: 16px; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: rgba(255,255,255,0.14); border-radius: 13px; padding: 12px 10px; text-align: center;
+    }
+    .metric-k { font-size: 11px; opacity: 0.88; margin-bottom: 3px; }
+    .metric-v { font-size: 14px; font-weight: 700; }
+
+    .takehome {
+      margin-top: 12px; background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 13px; padding: 12px 14px;
+    }
+    .takehome-l { font-size: 11.5px; opacity: 0.92; }
+    .takehome-v { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin: 1px 0 2px; }
+    .takehome-n { font-size: 11px; opacity: 0.82; line-height: 1.5; }
+
+    .note-box {
+      background: var(--warn-soft); color: var(--warn);
+      border-radius: calc(var(--radius) * 0.8); padding: 13px 14px;
+      font-size: 12.5px; line-height: 1.6;
+    }
+
+    .info-card h3 { margin: 0 0 8px; font-size: 15.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .info-card p, .info-card li { font-size: 13.5px; color: var(--text); opacity: 0.9; margin: 0 0 6px; }
+    .info-card ul { padding-left: 18px; margin: 6px 0 0; }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+    }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+    a.inline {
+      color: var(--primary); font-weight: 700; text-decoration: underline;
+      text-decoration-color: rgba(49, 130, 246, 0.35); text-underline-offset: 2px;
+    }
+
+    .quick-links { display: grid; gap: 8px; margin-top: 12px; }
+    .quick-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 13px 14px; border-radius: calc(var(--radius) * 0.7);
+      background: var(--primary-soft); color: var(--primary);
+      text-decoration: none; font-size: 13.5px; font-weight: 700;
+    }
+    .quick-link .arrow { font-size: 13px; opacity: 0.65; font-weight: 400; }
+
+    .progress-wrap { background: var(--border); height: 8px; border-radius: 999px; overflow: hidden; margin: 8px 0 8px; }
+    .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s; }
+    .progress-note { font-size: 11.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+    .progress-note.done { color: var(--accent); font-weight: 700; }
+
+    /* 예정일 타임라인 */
+    .date-input {
+      width: 100%; font-family: inherit; font-size: 16px; font-weight: 700; color: var(--text);
+      padding: 13px 14px; border-radius: calc(var(--radius) * 0.7);
+      border: 1.5px solid var(--border); background: var(--bg);
+      appearance: none; -webkit-appearance: none; min-height: 50px;
+    }
+    .date-input:focus { outline: none; border-color: var(--primary); background: var(--card); }
+    .date-hint { font-size: 11.5px; color: var(--muted); margin: 9px 0 0; line-height: 1.6; }
+    .tl-summary .result-main-val { font-size: 22px; }
+    .metrics.dates .metric-v { font-size: 12.5px; }
+
+    .timeline { position: relative; padding-left: 32px; margin-top: 2px; }
+    .tl-item { position: relative; padding-bottom: 16px; }
+    .tl-item::before {
+      content: ""; position: absolute; left: -23px; top: 10px; bottom: -10px;
+      width: 2px; background: var(--border); border-radius: 2px;
+    }
+    .tl-item:last-child::before { content: none; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-node {
+      position: absolute; left: -32px; top: 0; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--card); border: 2px solid var(--border); color: var(--muted);
+      font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center;
+    }
+    .tl-item.past .tl-node { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .tl-item.past .tl-title { color: var(--muted); }
+    .tl-item.past .tl-date { color: var(--muted); }
+    .tl-item.now .tl-node {
+      border-color: var(--primary); background: var(--primary); color: #fff;
+      box-shadow: 0 0 0 4px rgba(49, 130, 246, 0.14);
+    }
+    .tl-item.now .tl-body { background: var(--primary-soft); padding: 11px 12px; border-radius: 14px; }
+    .tl-item.now .tl-title { color: var(--accent); }
+    .tl-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+    .tl-title { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.4; }
+    .tl-dday {
+      flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 3px 8px;
+      border-radius: 999px; background: var(--bg); color: var(--muted); white-space: nowrap;
+    }
+    .tl-item.now .tl-dday { background: var(--primary); color: #fff; }
+    .tl-item.past .tl-dday { background: var(--primary-soft); color: var(--primary); }
+    .tl-date { font-size: 13.5px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .tl-date .est {
+      font-size: 10.5px; font-weight: 800; color: var(--warn);
+      background: var(--warn-soft); padding: 1px 6px; border-radius: 999px; margin-left: 2px;
+    }
+    .tl-desc { font-size: 12.5px; color: var(--muted); line-height: 1.62; }
+    .tl-desc strong { color: var(--text); }
+    .tl-item.now .tl-desc { color: #3d4a5c; }
+    .tl-item.now .tl-desc strong { color: var(--accent); }
+
+    .tl-check {
+      display: flex; align-items: flex-start; gap: 9px; margin-top: 10px;
+      padding: 11px 12px; border-radius: 13px; background: var(--bg);
+      border: 1.5px solid transparent; cursor: pointer;
+    }
+    .tl-check input {
+      width: 18px; height: 18px; margin: 1px 0 0; flex-shrink: 0; accent-color: var(--accent);
+    }
+    .tl-check .ck { flex: 1; min-width: 0; }
+    .tl-check .ck b { display: block; font-size: 12.8px; font-weight: 700; line-height: 1.45; color: var(--text); }
+    .tl-check .ck small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+    .tl-item.now .tl-check { background: var(--card); }
+    .tl-item.done .tl-check { background: var(--primary-soft); }
+    .tl-item.done .tl-check .ck b { text-decoration: line-through; opacity: 0.55; }
+    .tl-item.done .tl-node { border-color: var(--primary); background: var(--primary); color: #fff; font-size: 0; }
+    .tl-item.done .tl-node::after { content: "✓"; font-size: 11px; }
+
+    .tip-box {
+      background: var(--primary-soft); color: var(--accent);
+      border-radius: calc(var(--radius) * 0.8); padding: 13px 14px;
+      font-size: 12.5px; line-height: 1.6; margin-top: 14px;
+    }
+    .tip-box strong { color: var(--accent); }
+
+    .more {
+      background: linear-gradient(140deg, #e8f3ff 0%, #ffffff 70%);
+      border: 1px solid #dbe9ff; border-radius: var(--radius);
+      padding: 17px 16px 16px; margin-top: 16px;
+    }
+    .more-title { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .more-desc { font-size: 12.2px; color: #4e5968; line-height: 1.72; margin: 7px 0 13px; letter-spacing: -0.01em; }
+    .more-desc b { color: var(--accent); font-weight: 800; }
+    .more-btn {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--primary); color: #fff;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+      text-decoration: none; border-radius: 14px; padding: 13px 16px;
+      box-shadow: 0 4px 12px rgba(49, 130, 246, 0.22);
+    }
+    .more-btn:active { transform: translateY(1px); opacity: 0.92; }
+
+    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 22px; padding: 0 8px; line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">👶 @ddokdi.kim · 김똑디 출산준비</div>
+    <h1>친정엄마 산후도우미<br/>30초 계산기 &amp; 핵심 가이드</h1>
+    <p class="subtitle">2026년 보건복지부 「산모·신생아 건강관리 지원사업」 지침 기준으로 정리했어요.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('calc', this)"><span class="tab-em">🧮 </span>30초 계산기</button>
+      <button class="tab-btn" onclick="switchTab('info', this)"><span class="tab-em">📌 </span>핵심 정리</button>
+      <button class="tab-btn" onclick="switchTab('timeline', this)" title="예정일 타임라인 · 체크리스트"><span class="tab-em">🗓 </span>준비 타임라인</button>
+    </div>
+
+    <div id="tab-calc" class="section active">
+      <div class="card">
+        <div class="label"><span class="step-num">1</span> 어머님 진행 방식</div>
+        <div class="choices cols-2">
+          <button class="choice selected" data-group="path" data-val="A" onclick="selectOpt(this)">
+            <span class="choice-title">교육 이수 (일반)</span>
+            <span class="choice-desc">60시간(경력자 40시간) + 기관 등록<br/>지역 제한·감산 없음</span>
+          </button>
+          <button class="choice" data-group="path" data-val="B" onclick="selectOpt(this)">
+            <span class="choice-title">예외 인정 (가족)</span>
+            <span class="choice-desc">섬·벽지·분만취약지 등<br/>같은 시·군·구 · 50% 감산</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label"><span class="step-num">2</span> 소득 유형 (단태아 첫째 기준)</div>
+        <div class="choices cols-3">
+          <button class="choice selected" data-group="income" data-val="ga" onclick="selectOpt(this)">
+            <span class="choice-title">가형</span>
+            <span class="choice-desc">기초·차상위·중위100%↓</span>
+          </button>
+          <button class="choice" data-group="income" data-val="tong" onclick="selectOpt(this)">
+            <span class="choice-title">통합형</span>
+            <span class="choice-desc">중위 100~150%↓</span>
+          </button>
+          <button class="choice" data-group="income" data-val="la" onclick="selectOpt(this)">
+            <span class="choice-title">라형</span>
+            <span class="choice-desc">150% 초과 예외 등</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label"><span class="step-num">3</span> 이용 기간</div>
+        <div class="choices cols-3">
+          <button class="choice" data-group="days" data-val="5" onclick="selectOpt(this)">
+            <span class="choice-title">5일 (단축)</span>
+            <span class="choice-desc">1주 평일 기준</span>
+          </button>
+          <button class="choice selected" data-group="days" data-val="10" onclick="selectOpt(this)">
+            <span class="choice-title">10일 (표준)</span>
+            <span class="choice-desc">2주 · 가장 기본</span>
+          </button>
+          <button class="choice" data-group="days" data-val="15" onclick="selectOpt(this)">
+            <span class="choice-title">15일 (연장)</span>
+            <span class="choice-desc">3주 이용 시</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label"><span class="step-num">4</span> 기관 수수료율 (업체마다 달라요)</div>
+        <div class="choices cols-4">
+          <button class="choice" data-group="fee" data-val="10" onclick="selectOpt(this)">
+            <span class="choice-title">10%</span>
+            <span class="choice-desc">낮은 편</span>
+          </button>
+          <button class="choice" data-group="fee" data-val="15" onclick="selectOpt(this)">
+            <span class="choice-title">15%</span>
+            <span class="choice-desc">흔한 수준</span>
+          </button>
+          <button class="choice selected" data-group="fee" data-val="20" onclick="selectOpt(this)">
+            <span class="choice-title">20%</span>
+            <span class="choice-desc">평균적</span>
+          </button>
+          <button class="choice" data-group="fee" data-val="25" onclick="selectOpt(this)">
+            <span class="choice-title">25%</span>
+            <span class="choice-desc">지침 상한</span>
+          </button>
+        </div>
+        <div class="label" style="margin-top:14px;">4대보험·원천징수 공제</div>
+        <div class="choices cols-3">
+          <button class="choice" data-group="ins" data-val="0" onclick="selectOpt(this)">
+            <span class="choice-title">없음</span>
+            <span class="choice-desc">미가입·프리랜서</span>
+          </button>
+          <button class="choice" data-group="ins" data-val="3.3" onclick="selectOpt(this)">
+            <span class="choice-title">3.3%</span>
+            <span class="choice-desc">사업소득 원천징수</span>
+          </button>
+          <button class="choice selected" data-group="ins" data-val="9.7" onclick="selectOpt(this)">
+            <span class="choice-title">9.7%</span>
+            <span class="choice-desc">4대보험 근로자부담</span>
+          </button>
+        </div>
+        <p class="fine">지침상 기관 관리·운영비는 <strong>서비스 가격의 25% 이내</strong>(4대보험 고용주부담·퇴직충당금 포함)이고, 임금은 <strong>75% 이상</strong>이에요. 실제 업체 수수료는 10~20%대가 흔하지만 25%를 받는 곳도 있으니 계약 전에 꼭 물어보세요.<br/>4대보험 근로자부담은 2026년 요율 기준 약 9.7%(국민연금 4.75 + 건강 3.595 + 장기요양 0.47 + 고용 0.9)이고, 5일(40시간)처럼 월 60시간 미만이면 프리랜서 3.3%로 처리되는 경우가 많아요.</p>
+      </div>
+
+      <div class="result-box">
+        <div class="result-badge" id="res-badge">길 A · 일반(가족) · 감산 없음</div>
+        <div class="result-main-label">엄마 예상 급여 (세전 · 기관 수수료 공제 후)</div>
+        <div class="result-main-val" id="res-wage">1,171,200원</div>
+        <div class="result-sub" id="res-daily">하루 약 117,120원 · 지침상 최소 1,098,000원 이상</div>
+        <div class="metrics">
+          <div><div class="metric-k">총 서비스가격</div><div class="metric-v" id="res-total">1,464,000원</div></div>
+          <div><div class="metric-k">정부지원금</div><div class="metric-v" id="res-gov">1,165,000원</div></div>
+          <div><div class="metric-k">내 본인부담</div><div class="metric-v" id="res-self">299,000원</div></div>
+        </div>
+        <div class="takehome">
+          <div class="takehome-l">엄마 통장에 들어오는 돈</div>
+          <div class="takehome-v" id="res-take">1,057,594원</div>
+          <div class="takehome-n" id="res-take-note">4대보험 근로자부담 9.7% 공제 기준</div>
+        </div>
+      </div>
+
+      <div class="note-box" id="res-note"></div>
+    </div>
+
+    <div id="tab-info" class="section">
+      <div class="card info-card">
+        <h3>1. 친정엄마·시어머니 다 가능할까? <span class="pill">둘 다 가능</span></h3>
+        <p>흔히 "4촌 이내"라고 헷갈리는데, 그건 바우처 <strong>신청권자</strong> 범위이고 제공인력 가족 범위는 아래처럼 정해져 있어요.</p>
+        <ul>
+          <li><strong>친정엄마</strong> (직계혈족) · <strong>시어머니</strong> (배우자의 직계혈족) 모두 가능</li>
+          <li>배우자, 형제·자매, 직계혈족의 배우자 등도 포함</li>
+        </ul>
+      </div>
+      <div class="card info-card">
+        <h3>2. 엄마가 준비할 것: 60시간 교육 + 기관 등록 <span class="pill">경력자는 40시간</span></h3>
+        <p>민간 자격증이 아니라 <strong>시·도 지정 교육기관</strong> 수료가 필수예요. 지정 기관 목록은 <a class="inline" href="https://www.socialservice.or.kr:444/user/svcsrch/eclst/eclstList.do" target="_blank" rel="noopener noreferrer">사회서비스 전자바우처 산모신생아 교육기관 검색</a>에서 확인할 수 있어요.</p>
+        <ul>
+          <li><strong>신규자 60시간</strong> (이론 28h + 실기 32h) · 교육비 약 <strong>20~25만 원</strong></li>
+          <li><strong>경력자 40시간</strong> (이론 15h + 실기 25h) · 교육비 약 <strong>16~20만 원 내외</strong><br/><span style="font-size:12.5px; color:var(--muted);">요양보호사·간호사·간호조무사·사회복지사 자격(면허) 소지자가 대상이에요. 60시간을 다 듣지 않아도 됩니다.</span></li>
+          <li>교육비는 기관이 자율 책정 (지침 권장액 신규 25만 / 경력 20만 원, 실제 센터는 신규 20만·경력 16만 원 모집도 흔해요)</li>
+          <li>수료 후 반드시 <strong>제공기관(업체) 소속 등록</strong> 후 산모와 매칭해야 지원금 지급</li>
+        </ul>
+        <p style="margin-top:8px;">💡 <strong>교육비 환급 팁</strong>: 수료 후 2년 이내에 이 사업 제공인력으로 <strong>100일(800시간) 이상</strong> 활동하고 신청일 현재 재직 중이면 교육비를 지원받아요(신규 25만 / 경력 20만, 1인 1회). 다만 우리 아기 <strong>10일(80시간)</strong>만 돌보는 경우는 해당되지 않아요.</p>
+      </div>
+      <div class="card info-card">
+        <h3>3. 산모 신청 기간 &amp; 바우처 유효기간</h3>
+        <ul>
+          <li><strong>신청 기간:</strong> 출산예정일 <strong>40일 전 ~ 출산일로부터 60일 이내</strong> (<a class="inline" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener noreferrer">복지로</a>·<a class="inline" href="https://www.gov.kr" target="_blank" rel="noopener noreferrer">정부24</a>·보건소)</li>
+          <li><strong>유효기간:</strong> 출산일로부터 <strong>90일 이내</strong> (미숙아 입원 시 퇴원일 기준 예외)</li>
+          <li><strong>소득 기준:</strong> 기준중위소득 150% 이하 (초과 가구는 지자체별 예외지원 확인)</li>
+        </ul>
+      </div>
+      <div class="card info-card">
+        <h3>4. 절대 놓치면 안 되는 주의사항 <span class="pill warn">필수 확인</span></h3>
+        <ul>
+          <li><strong>가족관계 미신고 시 부당이득 환수:</strong> 반드시 '일반(가족)' 또는 '인정(가족)'으로 등록해야 해요. 숨기면 추후 산모와 기관이 연대해 지원금을 환수당할 수 있어요.</li>
+          <li><strong>첫만남이용권 결제:</strong> 제공기관 가맹 여부·결제 방식마다 달라서 사전에 기관에 꼭 문의하세요.</li>
+        </ul>
+      </div>
+      <div class="card info-card">
+        <h3>5. 기관 수수료, 얼마가 적당할까? <span class="pill">지침 상한 25%</span></h3>
+        <p>엄마 급여는 <strong>서비스 가격의 75% 이상</strong>이 원칙이고, 나머지 25% 안에서 기관이 관리·운영비를 가져가요. 이 운영비에는 엄마의 <strong>4대보험 사업주부담분·퇴직충당금</strong>도 포함돼요.</p>
+        <ul>
+          <li><strong>지침 상한:</strong> 서비스 가격의 25% — 이보다 더 떼면 지침 위반이에요</li>
+          <li><strong>실제 체감:</strong> 업체 수수료 10~20%대가 흔하고, 25%를 받는 곳도 있어요</li>
+          <li><strong>4대보험:</strong> 월 60시간 이상이면 가입 대상이지만, 프리랜서(3.3% 원천징수)로 처리하거나 미가입인 곳도 있어요</li>
+          <li><strong>계약 전 확인:</strong> 수수료율·4대보험 공제 여부·지정비·예약금·환불 규정을 <strong>총액 기준</strong>으로 비교하세요</li>
+        </ul>
+      </div>
+      <div class="card info-card">
+        <h3>🔗 바로 신청·확인하기</h3>
+        <p>신청과 교육기관·제공기관 조회는 아래에서 바로 할 수 있어요.</p>
+        <div class="quick-links">
+          <a class="quick-link" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener noreferrer">복지로 · 온라인 신청<span class="arrow">↗</span></a>
+          <a class="quick-link" href="https://www.gov.kr" target="_blank" rel="noopener noreferrer">정부24 · 신청·민원<span class="arrow">↗</span></a>
+          <a class="quick-link" href="https://www.socialservice.or.kr:444/user/svcsrch/supply/supplyList.do" target="_blank" rel="noopener noreferrer">사회서비스 전자바우처 · 제공기관 검색<span class="arrow">↗</span></a>
+          <a class="quick-link" href="https://www.socialservice.or.kr:444/user/svcsrch/eclst/eclstList.do" target="_blank" rel="noopener noreferrer">사회서비스 전자바우처 · 교육기관 검색<span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-timeline" class="section">
+      <div class="card">
+        <div class="label">📅 출산예정일</div>
+        <input type="date" id="tl-edd" class="date-input" aria-label="출산예정일" min="2020-01-01" max="2100-12-31" />
+        <p class="date-hint">예정일을 바꾸면 타임라인과 D-day가 바로 다시 계산돼요. 처음 보이는 날짜는 예시예요.</p>
+        <div class="label" style="margin-top:16px;">어머님 자격 구분</div>
+        <div class="choices cols-2">
+          <button class="choice selected" data-edu="new" onclick="setEdu(this)">
+            <span class="choice-title">신규자</span>
+            <span class="choice-desc">60시간 교육 · 약 2~4주</span>
+          </button>
+          <button class="choice" data-edu="career" onclick="setEdu(this)">
+            <span class="choice-title">경력자</span>
+            <span class="choice-desc">요양보호사 등 40시간 · 1~2주</span>
+          </button>
+        </div>
+      </div>
+      <div id="tl-content"></div>
+
+      <div class="card info-card">
+        <h3>🔗 신청·확인 바로가기</h3>
+        <div class="quick-links">
+          <a class="quick-link" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener noreferrer">복지로 · 온라인 신청<span class="arrow">↗</span></a>
+          <a class="quick-link" href="https://www.gov.kr" target="_blank" rel="noopener noreferrer">정부24 · 신청·민원<span class="arrow">↗</span></a>
+          <a class="quick-link" href="https://www.socialservice.or.kr:444/user/svcsrch/supply/supplyList.do" target="_blank" rel="noopener noreferrer">사회서비스 전자바우처 · 제공기관 검색<span class="arrow">↗</span></a>
+          <a class="quick-link" href="https://www.socialservice.or.kr:444/user/svcsrch/eclst/eclstList.do" target="_blank" rel="noopener noreferrer">사회서비스 전자바우처 · 교육기관 검색<span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <section class="more">
+      <div class="more-title">더 많은 출산·육아 정보</div>
+      <p class="more-desc">준비물·지원금·검사 일정처럼 자세히 정리한 글은 <b>네이버 블로그</b>에, 짧은 팁과 새 소식은 <b>인스타그램</b>에 올리고 있어요. 블로그는 네이버에서 <b>‘김똑디’</b>를 검색하면 찾을 수 있어요.</p>
+      <a class="more-btn" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">인스타그램 @ddokdi.kim 바로가기 ›</a>
+    </section>
+
+    <div class="footer">
+      제작: @ddokdi.kim · 2026 보건복지부 공식 안내 지침 기반<br/>
+      지자체 및 가구 조건에 따라 달라질 수 있으니 신청 전 관할 보건소에 꼭 확인해 주세요.
+    </div>
+  </div>
+
+  <script>
+    const state = { path: 'A', income: 'ga', days: 10, fee: 20, ins: 9.7 };
+    const DATA = {
+      A: {
+        label: '길 A · 일반(가족) · 감산 없음',
+        total: { 5: 732000, 10: 1464000, 15: 2196000 },
+        gov: {
+          ga:   { 5: 659000, 10: 1165000, 15: 1525000 },
+          tong: { 5: 569000, 10: 1002000, 15: 1303000 },
+          la:   { 5: 456000, 10: 764000, 15: 1035000 }
+        },
+        note: '💡 <strong>일반(가족)</strong>은 교육 이수 + 제공기관 등록 기준이며 감산이 없습니다. 금액은 2026 지침 서비스가격표(단태아 첫째아, 5·10·15일) 기준입니다.'
+      },
+      B: {
+        label: '길 B · 인정(가족) · 50% 감산',
+        total: { 5: 329500, 10: 659000, 15: 988000 },
+        gov: {
+          ga:   { 5: 296500, 10: 524500, 15: 686500 },
+          tong: { 5: 256000, 10: 451000, 15: 586000 },
+          la:   { 5: 205500, 10: 343500, 15: 466000 }
+        },
+        note: '⚠️ <strong>인정(가족)</strong>은 교육 없이 섬·벽지·분만취약지 등 지자체 예외 인정 시에만 가능하며, 산모와 같은 시·군·구 거주 필수 + 서비스가격·정부지원금 각 50% 감산입니다. (지침 원문 표는 천원 단위로 반올림해 표기되어 500원 단위 차이가 날 수 있어요.)'
+      }
+    };
+    const fmt = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + tab).classList.add('active');
+    }
+    function selectOpt(btn) {
+      const group = btn.dataset.group;
+      document.querySelectorAll(`.choice[data-group="${group}"]`).forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      state[group] = isNaN(btn.dataset.val) ? btn.dataset.val : Number(btn.dataset.val);
+      render();
+    }
+    function render() {
+      const d = DATA[state.path], day = state.days;
+      const total = d.total[day], gov = d.gov[state.income][day], self = total - gov;
+      const floor = total * 0.75, wage = total * (1 - state.fee / 100), take = wage * (1 - state.ins / 100);
+      const pct = state.ins ? `${state.ins}%` : '';
+      document.getElementById('res-badge').textContent = d.label + ' · 수수료 ' + state.fee + '%';
+      document.getElementById('res-wage').textContent = fmt(wage);
+      document.getElementById('res-daily').textContent = `하루 약 ${fmt(wage / day)} · 지침상 최소 ${fmt(floor)} 이상`;
+      document.getElementById('res-total').textContent = fmt(total);
+      document.getElementById('res-gov').textContent = fmt(gov);
+      document.getElementById('res-self').textContent = fmt(self);
+      document.getElementById('res-take').textContent = fmt(take);
+      document.getElementById('res-take-note').textContent = state.ins
+        ? `세전 ${fmt(wage)}에서 ${state.fee}% 수수료 + 4대보험·원천징수 ${pct} 공제`
+        : `세전 ${fmt(wage)}에서 기관 수수료 ${state.fee}%만 공제 (4대보험·원천징수 없음 기준)`;
+      document.getElementById('res-note').innerHTML = d.note;
+    }
+
+    /* ───────── 준비 체크 · 진행률 (타임라인 단계와 연동) ───────── */
+    function readChecks() {
+      try { return JSON.parse(localStorage.getItem('ddokdi_helper_checks') || '{}') || {}; }
+      catch (e) { return {}; }
+    }
+    function writeChecks(saved) {
+      try { localStorage.setItem('ddokdi_helper_checks', JSON.stringify(saved)); } catch (e) {}
+    }
+    function stepBoxes() { return document.querySelectorAll('#tab-timeline input[type="checkbox"][data-id]'); }
+    function updateProgress() {
+      const boxes = stepBoxes();
+      let done = 0;
+      boxes.forEach(cb => { if (cb.checked) done++; });
+      const total = boxes.length;
+      const text = document.getElementById('check-progress-text');
+      const bar = document.getElementById('check-progress-bar');
+      const note = document.getElementById('check-progress-note');
+      if (text) text.textContent = `${done} / ${total} 완료`;
+      if (bar) bar.style.width = total ? `${(done / total) * 100}%` : '0%';
+      if (note) {
+        const allDone = total > 0 && done === total;
+        note.classList.toggle('done', allDone);
+        note.textContent = allDone
+          ? '모든 준비를 마쳤어요 🎉 이제 출산만 기다리면 돼요.'
+          : done === 0
+            ? '단계별 체크박스를 누르면 진행률이 이 브라우저에 저장돼요.'
+            : '체크한 단계는 저장돼요. 남은 단계만 확인하면 돼요.';
+      }
+    }
+    function syncChecks() {
+      const saved = readChecks();
+      stepBoxes().forEach(cb => {
+        const on = !!saved[cb.dataset.id];
+        cb.checked = on;
+        const item = cb.closest('.tl-item');
+        if (item) item.classList.toggle('done', on);
+      });
+      updateProgress();
+    }
+    function toggleCheck(cb) {
+      const saved = readChecks();
+      saved[cb.dataset.id] = cb.checked;
+      writeChecks(saved);
+      const item = cb.closest('.tl-item');
+      if (item) item.classList.toggle('done', cb.checked);
+      updateProgress();
+    }
+    render();
+
+    /* ───────── 예정일 타임라인 ───────── */
+    const TL_WD = ['일', '월', '화', '수', '목', '금', '토'];
+    const tlState = { edd: null, edu: 'new' };
+    const TL_EDU_URL = 'https://www.socialservice.or.kr:444/user/svcsrch/eclst/eclstList.do';
+    const TL_SUPPLY_URL = 'https://www.socialservice.or.kr:444/user/svcsrch/supply/supplyList.do';
+
+    const tlToday = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+    const tlAdd = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; };
+    const tlParse = (s) => {
+      if (!s) return null;
+      const p = String(s).split('-').map(Number);
+      if (p.length !== 3 || p.some(isNaN)) return null;
+      if (p[0] < 2000 || p[0] > 2100) return null;
+      const d = new Date(p[0], p[1] - 1, p[2]);
+      if (isNaN(d.getTime())) return null;
+      if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return null;
+      return d;
+    };
+    const tlPad = (n) => String(n).padStart(2, '0');
+    const tlISO = (d) => `${d.getFullYear()}-${tlPad(d.getMonth() + 1)}-${tlPad(d.getDate())}`;
+    const tlFmt = (d) => `${d.getFullYear()}.${tlPad(d.getMonth() + 1)}.${tlPad(d.getDate())}`;
+    const tlFmtWd = (d) => `${tlFmt(d)} (${TL_WD[d.getDay()]})`;
+    const tlDiff = (a, b) => Math.round((a - b) / 86400000);
+    const tlDday = (d, base) => {
+      const n = tlDiff(d, base);
+      return n === 0 ? 'D-DAY' : (n > 0 ? `D-${n}` : `D+${-n}`);
+    };
+
+    function setEdd(val) {
+      const d = tlParse(val);
+      // 입력 중인 불완전한 값은 무시하고, 다 채워진 유효한 날짜만 반영한다.
+      if (!d) return;
+      if (tlState.edd && tlISO(d) === tlISO(tlState.edd)) return;
+      tlState.edd = d;
+      try { localStorage.setItem('ddokdi_helper_edd', tlISO(d)); } catch (e) {}
+      renderTimeline();
+    }
+    function restoreEddInput() {
+      // 입력칸을 비우거나 잘못 채운 채로 벗어나면 마지막 정상 예정일로 되돌려
+      // 화면의 타임라인과 입력칸이 어긋나지 않게 한다.
+      const input = document.getElementById('tl-edd');
+      if (!input) return;
+      if (!tlParse(input.value) && tlState.edd) input.value = tlISO(tlState.edd);
+    }
+
+    function setEdu(btn) {
+      document.querySelectorAll('.choice[data-edu]').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      tlState.edu = btn.dataset.edu === 'career' ? 'career' : 'new';
+      try { localStorage.setItem('ddokdi_helper_edu', tlState.edu); } catch (e) {}
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const wrap = document.getElementById('tl-content');
+      if (!wrap) return;
+      const edd = tlState.edd;
+      if (!edd) {
+        wrap.innerHTML = '<div class="tip-box">출산예정일을 입력하면 교육부터 서비스 이용 마감까지 한 흐름의 준비 타임라인이 만들어져요.</div>';
+        return;
+      }
+
+      const today = tlToday();
+      const isNew = tlState.edu !== 'career';
+      const eduStart = tlAdd(edd, isNew ? -90 : -60);
+      const eduEnd = tlAdd(edd, -45);
+      const open = tlAdd(edd, -40);
+      const close = tlAdd(edd, 60);
+      const expire = tlAdd(edd, 90);
+
+      let now = 1;
+      if (today > expire) now = 0;
+      else if (today > close) now = 6;
+      else if (today >= edd) now = 5;
+      else if (today >= open) now = 4;
+      else if (today >= eduEnd) now = 3;
+      else if (today >= eduStart) now = 2;
+
+      const eduDesc = isNew
+        ? '시·도 지정 교육기관에서 <strong>60시간</strong>(이론 28h·실기 32h) · 약 2~4주 소요 · 교육비 20~25만 원'
+        : '요양보호사·간호사·간호조무사·사회복지사 경력자는 <strong>40시간</strong>(이론 15h·실기 25h) · 약 1~2주 소요 · 교육비 16~20만 원 내외';
+
+      const steps = [
+        {
+          title: '지역 예외지원 · 인정가족 여부 확인',
+          date: `지금 바로 ~ ${tlFmtWd(eduStart)}`,
+          badge: tlDday(eduStart, today),
+          desc: '관할 보건소(또는 주민센터)에 우리 지역이 <strong>예외지원·인정가족</strong> 대상인지 먼저 확인하세요. 건보료 기준중위 150% 초과 가구의 예외지원, 지자체별 추가 지원금, 친정엄마(가족) 인정 여부를 이때 한 번에 물어보면 이후 단계가 수월해요.',
+          check: {
+            id: 'c1',
+            title: '관할 보건소에서 우리 지역 예외지원·인정가족 여부 확인',
+            sub: '건보료 150% 초과 예외지원 및 지역별 추가 지원금 확인'
+          }
+        },
+        {
+          title: '엄마 교육 이수 · 수료증 발급',
+          date: `${tlFmtWd(eduStart)} ~ ${tlFmt(eduEnd)}`,
+          badge: tlDday(today <= eduStart ? eduStart : eduEnd, today),
+          desc: `${eduDesc}<br/>늦어도 <strong>${tlFmt(eduEnd)}</strong>까지는 수료증까지 받아 두세요.<br/><a class="inline" href="${TL_EDU_URL}" target="_blank" rel="noopener noreferrer">전자바우처에서 우리 지역 교육기관 찾기</a>`,
+          check: {
+            id: 'c2',
+            title: '어머님 시·도 지정 교육기관 등록 &amp; 교육 이수',
+            sub: '신규 60시간(약 20~25만 원) / 요양보호사·간호사·간호조무사·사회복지사는 경력자 40시간(약 16~20만 원 내외)'
+          }
+        },
+        {
+          title: '제공기관(업체) 소속 등록 · 수수료 확인',
+          date: `${tlFmt(eduEnd)} ~ ${tlFmt(open)}`,
+          badge: tlDday(open, today),
+          desc: `교육을 마치면 반드시 <strong>제공기관(업체) 소속으로 등록</strong>돼야 산모와 매칭이 이뤄져요. 이때 친정엄마(가족) 매칭이 되는 곳인지, 수수료율(10~25%)·4대보험 공제·지정비·환불 규정을 <strong>총액 기준</strong>으로 비교하세요.<br/><a class="inline" href="${TL_SUPPLY_URL}" target="_blank" rel="noopener noreferrer">전자바우처에서 제공기관 검색</a>`,
+          check: {
+            id: 'c3',
+            title: '산모·신생아 건강관리 제공기관(업체)에 어머님 소속 등록',
+            sub: '가족 매칭 가능 여부 + 기관 수수료율(10~25%)·4대보험 공제 여부 확인'
+          }
+        },
+        {
+          title: '바우처 신청 (예정일 40일 전 ~ 출산 후 60일)',
+          date: `${tlFmtWd(open)} ~ ${tlFmt(close)} <span class="est">마감 예상</span>`,
+          badge: tlDday(today < open ? open : close, today),
+          desc: '복지로·정부24 온라인 신청 또는 관할 보건소 방문 신청이에요. 신청은 <strong>예정일 40일 전</strong>부터 열리고, 실제 출산일 + 60일까지 가능해요.<br/><a class="inline" href="https://www.bokjiro.go.kr" target="_blank" rel="noopener noreferrer">복지로</a> · <a class="inline" href="https://www.gov.kr" target="_blank" rel="noopener noreferrer">정부24</a>',
+          check: {
+            id: 'c4',
+            title: '출산예정 40일 전 ~ 출산 후 60일 이내 바우처 신청',
+            sub: '복지로·정부24 온라인 또는 관할 보건소 방문 신청'
+          }
+        },
+        {
+          title: '출산 · 가족관계 명시 후 지정 배정',
+          date: tlFmtWd(edd),
+          badge: tlDday(edd, today),
+          desc: '제공기관에 <strong>가족관계(일반·인정)</strong>를 반드시 명시해 등록하세요. 숨기면 지원금을 환수당할 수 있어요. 서비스는 <strong>출산 후 90일 이내</strong>에 시작해야 하고, 미숙아 입원 시에는 퇴원일 기준 예외가 있어요.',
+          check: {
+            id: 'c5',
+            title: "제공기관에 '가족관계' 명시 후 지정 배정",
+            sub: '시스템상 일반(가족) 또는 인정(가족) 등록 여부 꼭 체크'
+          }
+        },
+        {
+          title: '서비스 이용 완료 · 본인부담금 정산',
+          date: `${tlFmtWd(expire)} <span class="est">예상</span>`,
+          badge: tlDday(expire, today),
+          desc: '이 날까지 5·10·15일 서비스를 <strong>모두 이용 완료</strong>해야 해요. 본인부담금 결제 수단(첫만남이용권 사용 가능 여부)과 정산·환불 방식을 기관에 미리 확인하세요.',
+          check: {
+            id: 'c6',
+            title: '본인부담금 결제 수단(첫만남이용권 가능 여부 등) 확인',
+            sub: '출산 후 90일 이내 서비스 개시·이용 완료까지 확인'
+          }
+        }
+      ];
+
+      const nowMap = {
+        1: ['1. 지역 지원 확인', `${tlFmt(eduStart)}까지 확인 · ${tlDday(eduStart, today)}`],
+        2: ['2. 엄마 교육 이수', `${tlFmt(eduStart)} ~ ${tlFmt(eduEnd)} · ${tlDday(eduEnd, today)}`],
+        3: ['3. 제공기관 등록', `${tlFmt(open)} 전까지 등록 · ${tlDday(open, today)}`],
+        4: ['4. 바우처 신청', `신청 시작 ${tlFmt(open)} · 마감 ${tlFmt(close)}`],
+        5: ['5. 출산 · 가족관계 확인', today.getTime() === edd.getTime()
+          ? `오늘 출산예정일 · ${tlFmt(expire)}까지 이용 완료`
+          : `출산 후 가족관계 명시 확인 · ${tlFmt(close)}까지 신청 가능`],
+        6: ['6. 서비스 이용', `${tlFmt(expire)}까지 이용 완료 · ${tlDday(expire, today)}`]
+      };
+      const [nowMain, nowSub] = now === 0
+        ? ['이용 기간이 지났어요', '실제 출산일 기준으로 다시 계산해 보세요']
+        : nowMap[now];
+
+      const left = tlDiff(edd, today);
+      const badgeTxt = left === 0 ? '오늘 출산예정일' : `출산예정일 ${tlDday(edd, today)}`;
+      const leftTxt = left > 0 ? ` · ${left}일 남았어요` : left === 0 ? ' · 오늘이에요' : ` · ${-left}일 지났어요`;
+
+      const tlHtml = steps.map((s, i) => {
+        const n = i + 1;
+        const cls = n === now ? ' now' : (n < now ? ' past' : '');
+        return `<div class="tl-item${cls}" data-step="${n}">`
+          + `<div class="tl-node">${n}</div>`
+          + `<div class="tl-body">`
+          + `<div class="tl-head"><div class="tl-title">${s.title}</div><span class="tl-dday">${s.badge}</span></div>`
+          + `<div class="tl-date">${s.date}</div>`
+          + `<div class="tl-desc">${s.desc}</div>`
+          + `<label class="tl-check"><input type="checkbox" id="${s.check.id}" data-id="${s.check.id}" onchange="toggleCheck(this)" /><span class="ck"><b>${s.check.title}</b><small>${s.check.sub}</small></span></label>`
+          + `</div></div>`;
+      }).join('');
+
+      wrap.innerHTML = `<div class="result-box tl-summary">`
+        + `<div class="result-badge">${badgeTxt}</div>`
+        + `<div class="result-main-label">지금 준비할 단계</div>`
+        + `<div class="result-main-val">${nowMain}</div>`
+        + `<div class="result-sub">${tlFmtWd(edd)}${leftTxt}</div>`
+        + `<div class="metrics dates">`
+        + `<div><div class="metric-k">바우처 신청 시작</div><div class="metric-v">${tlFmt(open)}</div></div>`
+        + `<div><div class="metric-k">신청 마감(예상)</div><div class="metric-v">${tlFmt(close)}</div></div>`
+        + `<div><div class="metric-k">이용 마감(예상)</div><div class="metric-v">${tlFmt(expire)}</div></div>`
+        + `</div></div>`
+        + `<div class="card">`
+        + `<div class="label" style="justify-content: space-between; margin-bottom: 4px;"><span>전체 준비 진행률</span><span id="check-progress-text" style="color: var(--accent);">0 / 6 완료</span></div>`
+        + `<div class="progress-wrap"><div class="progress-bar" id="check-progress-bar"></div></div>`
+        + `<p class="progress-note" id="check-progress-note"></p>`
+        + `</div>`
+        + `<div class="card">`
+        + `<div class="label">🗓 준비 타임라인 <span class="pill">6단계</span></div>`
+        + `<div class="timeline">${tlHtml}</div>`
+        + `<div class="tip-box">💡 타임라인은 <strong>출산예정일 기준</strong> 계산이에요. 4단계 신청 마감과 6단계 이용 마감은 실제 출산일로 다시 계산해 주세요. 지자체마다 신청 창구·기간이 조금씩 다를 수 있으니 관할 보건소에 한 번 더 확인하면 좋아요.</div>`
+        + `</div>`;
+
+      syncChecks();
+    }
+
+    (function initTimeline() {
+      let savedEdd = null, savedEdu = 'new';
+      try {
+        savedEdd = localStorage.getItem('ddokdi_helper_edd');
+        savedEdu = localStorage.getItem('ddokdi_helper_edu') || 'new';
+      } catch (e) {}
+      tlState.edu = savedEdu === 'career' ? 'career' : 'new';
+      tlState.edd = tlParse(savedEdd) || tlAdd(tlToday(), 120);
+      if (savedEdd && !tlParse(savedEdd)) {
+        try { localStorage.removeItem('ddokdi_helper_edd'); } catch (e) {}
+      }
+      const input = document.getElementById('tl-edd');
+      if (input) {
+        input.value = tlISO(tlState.edd);
+        input.addEventListener('input', () => setEdd(input.value));
+        input.addEventListener('change', () => setEdd(input.value));
+        input.addEventListener('blur', restoreEddInput);
+      }
+      document.querySelectorAll('.choice[data-edu]').forEach(b => {
+        b.classList.toggle('selected', b.dataset.edu === tlState.edu);
+      });
+      renderTimeline();
+    })();
+  </script>
+</body>
+</html>

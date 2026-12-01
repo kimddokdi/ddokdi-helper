@@ -55,12 +55,6 @@
       font-weight: 800; font-size: 12px; padding: 5px 11px;
       border-radius: 999px; letter-spacing: -0.01em; text-decoration: none;
     }
-    .top-link {
-      font-size: 11.5px; font-weight: 700; color: var(--muted); text-decoration: none;
-      background: #fff; border: 1px solid var(--border); border-radius: 999px;
-      padding: 5px 10px; white-space: nowrap; letter-spacing: -0.02em; flex: none;
-    }
-    .top-link b { color: #c2c9d2; font-weight: 700; margin-left: 2px; }
     h1 { font-size: 22px; line-height: 1.32; margin: 10px 0 6px; letter-spacing: -0.03em; font-weight: 800; }
     .subtitle { font-size: 13.5px; color: var(--muted); margin: 0; letter-spacing: -0.01em; }
     .subtitle b { color: var(--accent); font-weight: 700; }
@@ -296,20 +290,23 @@
     .disclaimer b { color: var(--warn); font-weight: 800; }
     .disclaimer .dt { font-size: 12px; font-weight: 800; color: var(--text); margin-bottom: 5px; letter-spacing: -0.02em; }
 
-    .next-card {
-      display: flex; align-items: center; gap: 12px;
-      background: #fff; border: 1px solid var(--border); border-radius: 18px;
-      padding: 14px 15px; margin-bottom: 8px; text-decoration: none; color: inherit;
-      box-shadow: var(--shadow);
+    /* ---------- 더 많은 정보 ---------- */
+    .more {
+      background: linear-gradient(140deg, #e8f3ff 0%, #ffffff 70%);
+      border: 1px solid #dbe9ff; border-radius: 18px;
+      padding: 17px 16px 16px; margin: 4px 0 6px;
     }
-    .next-icon {
-      flex: none; width: 38px; height: 38px; border-radius: 12px;
-      background: var(--primary-soft); display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
+    .more-title { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+    .more-desc { font-size: 12.2px; color: #4e5968; line-height: 1.72; margin: 7px 0 13px; letter-spacing: -0.01em; }
+    .more-desc b { color: var(--accent); font-weight: 800; }
+    .more-btn {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--primary); color: #fff;
+      font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+      text-decoration: none; border-radius: 14px; padding: 13px 16px;
+      box-shadow: 0 4px 12px rgba(49, 130, 246, 0.22);
     }
-    .next-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; }
-    .next-sub { font-size: 11.5px; color: var(--faint); margin-top: 2px; letter-spacing: -0.01em; }
-    .next-arrow { margin-left: auto; color: #c2c9d2; font-size: 18px; }
+    .more-btn:active { transform: translateY(1px); opacity: 0.92; }
 
     footer { text-align: center; padding: 12px 4px 10px; }
     footer .handle { font-size: 12.5px; font-weight: 800; color: var(--accent); text-decoration: none; letter-spacing: -0.01em; }
@@ -332,7 +329,6 @@
   <header>
     <div class="top-row">
       <a class="brand" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">🤰 @ddokdi.kim</a>
-      <a class="top-link" href="../">산후도우미 계산기 <b>›</b></a>
     </div>
     <h1>임신 주수별 할 일 플랜</h1>
     <p class="subtitle">4주부터 출산 직후까지, <b>지금 챙길 일</b>을 한눈에 보고 체크하세요.</p>
@@ -403,30 +399,11 @@
     <b>2026년 11월 기준</b>으로 아이사랑·정부24·질병관리청 안내를 참고해 정리했어요. 지원 금액과 신청 시기는 해마다, 지자체마다 달라질 수 있으니 신청 전 공식 사이트에서 한 번 더 확인하세요. 검사 시기와 접종은 담당 산부인과·소아과 판단이 우선입니다. 이 페이지는 진단이나 의학적 조언이 아니에요.
   </section>
 
-  <a class="next-card" href="../weight/">
-    <div class="next-icon">⚖️</div>
-    <div>
-      <div class="next-title">임신 적정체중 계산기</div>
-      <div class="next-sub">내 주수에 맞는 체중 증가 범위 확인</div>
-    </div>
-    <div class="next-arrow">›</div>
-  </a>
-  <a class="next-card" href="../tax/">
-    <div class="next-icon">🧾</div>
-    <div>
-      <div class="next-title">임산부 연말정산 계산기</div>
-      <div class="next-sub">12월 31일 전에 챙길 공제 점검</div>
-    </div>
-    <div class="next-arrow">›</div>
-  </a>
-  <a class="next-card" href="../">
-    <div class="next-icon">🍼</div>
-    <div>
-      <div class="next-title">친정엄마 산후도우미 계산기</div>
-      <div class="next-sub">출산 후 지원금·본인부담금 30초 계산</div>
-    </div>
-    <div class="next-arrow">›</div>
-  </a>
+  <section class="more">
+    <div class="more-title">더 많은 출산·육아 정보</div>
+    <p class="more-desc">준비물·지원금·검사 일정처럼 자세히 정리한 글은 <b>네이버 블로그</b>에, 짧은 팁과 새 소식은 <b>인스타그램</b>에 올리고 있어요. 블로그는 네이버에서 <b>‘김똑디’</b>를 검색하면 찾을 수 있어요.</p>
+    <a class="more-btn" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">인스타그램 @ddokdi.kim 바로가기 ›</a>
+  </section>
 
   <footer>
     <a class="handle" href="https://www.instagram.com/ddokdi.kim/" target="_blank" rel="noopener">@ddokdi.kim</a>
@@ -473,8 +450,7 @@
       d: '표준모자보건수첩과 지자체 혜택(엽산·철분제, 임산부 배지·주차증 등)을 확인해요.' },
     { id: 'e6', ph: 'early', s: 8, e: 12, cat: 'exam',
       t: '입덧·체중 관리 시작',
-      d: '굶거나 급하게 줄이지 말고 소량 자주 드세요. 내 주수에 맞는 증가 폭은 계산기로 확인할 수 있어요.',
-      link: { h: '../weight/', t: '적정체중 계산기' } },
+      d: '굶거나 급하게 줄이지 말고 소량 자주 드세요. 내 주수에 맞는 증가 폭은 담당 산부인과 기준으로 확인해 보세요.' },
     { id: 'e7', ph: 'early', s: 9, e: 12, cat: 'admin',
       t: '회사에 임신 알리기',
       d: '출산휴가·육아휴직 계획과 업무 조정 시점을 미리 이야기해 두면 마지막이 편해요.' },
@@ -524,8 +500,7 @@
       d: '코레일·SR 회원번호를 만든 뒤 정부24에서 등록해요. KTX 일반실 40% 할인, 특실 추가요금 면제.' },
     { id: 'm11', ph: 'mid', s: 24, e: 28, cat: 'admin',
       t: '산후도우미 본인부담금 계산',
-      d: '5·10·15일 중 며칠 쓸지 미리 계산해 두면 신청이 빨라요.',
-      link: { h: '../', t: '산후도우미 계산기' } },
+      d: '5·10·15일 중 며칠 쓸지 미리 계산해 두면 신청이 빨라요.' },
     { id: 'm12', ph: 'mid', s: 26, e: 28, cat: 'admin',
       t: '육아휴직 · 배우자 출산휴가 조율',
       d: '배우자 출산휴가는 20일. 2026년 9월 18일부터 출산예정일 50일 전에도 쓸 수 있어요.' },
@@ -534,8 +509,7 @@
       d: '조리원·친정·도우미 중 무엇을 할지 정해야 후기 신청이 꼬이지 않아요.' },
     { id: 'm14', ph: 'mid', s: 14, e: 27, cat: 'exam',
       t: '중기 체중·운동 관리',
-      d: '보통 주 0.3~0.4kg 정도 늘어요. 내 범위에서 벗어나는지 확인해 보세요.',
-      link: { h: '../weight/', t: '적정체중 계산기' } },
+      d: '보통 주 0.3~0.4kg 정도 늘어요. 한 주에 갑자기 많이 늘었다면 진료에서 한 번 확인해 보세요.' },
 
     /* ---------- 임신 후기 ---------- */
     { id: 'l1', ph: 'late', s: 28, e: 32, cat: 'exam',
@@ -555,8 +529,7 @@
       d: '속싸개·배냇저고리·젖병을 미리 씻어 말려 두세요.' },
     { id: 'l6', ph: 'late', s: 32, e: 36, cat: 'admin', key: true,
       t: '산후도우미 바우처 신청',
-      d: '출산 예정일 40일 전부터 신청할 수 있어요(출산 후 60일까지, 지자체 안내 확인). 보건소·복지로에서 신청해요.',
-      link: { h: '../', t: '산후도우미 계산기' } },
+      d: '출산 예정일 40일 전부터 신청할 수 있어요(출산 후 60일까지, 지자체 안내 확인). 보건소·복지로에서 신청해요.' },
     { id: 'l7', ph: 'late', s: 34, e: 36, cat: 'prep',
       t: '출산가방 싸기',
       d: '산모·아기 서류, 보호자 옷, 충전기까지. 36주에는 차에 실어 두세요.' },
@@ -574,12 +547,10 @@
       d: '진통·양수·출혈 신호를 익히고, 병원까지 걸리는 시간을 재 두세요.' },
     { id: 'l12', ph: 'late', s: 36, e: 40, cat: 'admin', wl: '12월',
       t: '연말정산 점검',
-      d: '12월 31일 전에 의료비·조리원 잔금을 정리하면 공제가 달라져요.',
-      link: { h: '../tax/', t: '연말정산 계산기' } },
+      d: '12월 31일 전에 의료비·조리원 잔금을 정리하면 공제가 달라져요.' },
     { id: 'l13', ph: 'late', s: 28, e: 40, cat: 'exam',
       t: '후기 체중 관리',
-      d: '후반에는 부종과 급격한 증가를 조심하세요. 붓기·두통·시야 흐림은 바로 진료.',
-      link: { h: '../weight/', t: '적정체중 계산기' } },
+      d: '후반에는 부종과 급격한 증가를 조심하세요. 붓기·두통·시야 흐림은 바로 진료.' },
 
     /* ---------- 출산 직후 ---------- */
     { id: 'p1', ph: 'post', s: 40, e: 99, cat: 'admin', key: true, wl: '1개월 내',
@@ -600,8 +571,7 @@
       d: '생후 14~35일. 건강보험공단 안내문이 오면 지정 기관에 예약하세요. 무료예요.' },
     { id: 'p6', ph: 'post', s: 40, e: 99, cat: 'admin', wl: '출산 후 90일',
       t: '산후도우미 이용 · 제공기관 계약',
-      d: '바우처는 출산일부터 90일 안에 써야 해요(삼태아 연장형은 100일). 마음에 드는 제공기관을 직접 골라 계약해요.',
-      link: { h: '../', t: '산후도우미 계산기' } },
+      d: '바우처는 출산일부터 90일 안에 써야 해요(삼태아 연장형은 100일). 마음에 드는 제공기관을 직접 골라 계약해요.' },
     { id: 'p7', ph: 'post', s: 40, e: 99, cat: 'exam', wl: '6주 후',
       t: '산후 검진 · 기분 확인',
       d: '출산 후 6주 검진에서 회복 상태와 기분을 꼭 이야기하세요. 산후우울감은 흔하고 도움받을 수 있어요.' },
@@ -686,11 +656,6 @@
       ITEMS.filter(function (i) { return i.ph === ph.key; })
         .sort(function (a, b) { return a.s - b.s; })
         .forEach(function (it) {
-          var link = '';
-          if (it.link) {
-            var ext = /^https?:/.test(it.link.h) ? ' target="_blank" rel="noopener"' : '';
-            link = '<a class="inline" href="' + it.link.h + '"' + ext + '>' + esc(it.link.t) + ' ›</a>';
-          }
           html += '<div class="item" data-id="' + it.id + '" data-cat="' + it.cat + '" data-s="' + it.s + '" data-e="' + it.e + '" data-ph="' + it.ph + '">' +
             '<label class="item-main">' +
               '<input class="cb" type="checkbox" data-id="' + it.id + '" aria-label="' + esc(it.t) + '" />' +
@@ -703,7 +668,7 @@
                 '<span class="t">' + esc(it.t) + '</span>' +
                 '<span class="d">' + esc(it.d) + '</span>' +
               '</span>' +
-            '</label>' + link +
+            '</label>' +
           '</div>';
         });
 
