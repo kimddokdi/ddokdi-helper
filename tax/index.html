@@ -124,11 +124,16 @@
       color: var(--text);
     }
     .cp {
-      display: flex; align-items: center; gap: 8px;
-      padding: 9px 0; border-bottom: 1px solid #eef1f4;
+      display: flex; align-items: center; gap: 9px;
+      padding: 8px 0; border-bottom: 1px solid #eef1f4;
     }
     .cp:last-child { border-bottom: none; }
-    .cp-ic { font-size: 13.5px; width: 18px; text-align: center; flex: none; }
+    .cp-ic {
+      width: 26px; height: 26px; border-radius: 9px;
+      background: var(--primary-soft);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; line-height: 1; flex: none;
+    }
     .cp-k {
       font-size: 12.5px; font-weight: 800; letter-spacing: -0.025em;
       color: var(--text); white-space: nowrap;
