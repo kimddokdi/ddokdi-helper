@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>임산부 2026 연말정산 30초 진단기 | 김똑디</title>
+  <title>임산부 2026 연말정산 30초 계산기 | 김똑디</title>
   <meta name="description" content="출산 전인데 올해 연말정산 챙길 게 있을까요? 총급여 3% 문턱, 산후조리원 계약금 타이밍, 맞벌이 카드 몰아주기까지 30초에 계산해 드려요." />
   <meta name="theme-color" content="#f2f4f6" />
-  <meta property="og:title" content="임산부 2026 연말정산 30초 진단기 | 김똑디" />
+  <meta property="og:title" content="임산부 2026 연말정산 30초 계산기 | 김똑디" />
   <meta property="og:description" content="올해 낸 산전 진료비·조리원 계약금으로 총급여 3% 문턱을 넘었는지, 12월 남은 병원비는 누구 카드로 내야 유리한지 30초에 확인하세요." />
   <meta property="og:url" content="https://kimddokdi.github.io/ddokdi-helper/tax/" />
   <meta property="og:type" content="website" />
@@ -454,7 +454,7 @@
 
     <h1 class="cover-title">
       <span class="lead">임산부 연말정산</span>
-      <span class="main">놓치기 쉬운 의료비·조리원비<br />30초 진단</span>
+      <span class="main">놓치기 쉬운 의료비·조리원비<br />30초 계산기</span>
     </h1>
 
     <p class="cover-sub">출산 전이라도 <b>올해 낸 병원비</b>는 돌려받을 수 있어요.<br />내 총급여 3% 문턱부터 숫자로 확인해 보세요.</p>
@@ -465,7 +465,7 @@
       <div class="cp"><span class="cp-ic">💳</span><span class="cp-k">맞벌이 카드</span><span class="cp-v">몰아주기 비교</span></div>
     </div>
 
-    <a class="cover-cta" id="cover-cta" href="#calc">30초 진단 시작하기 <span class="arr">↓</span></a>
+    <a class="cover-cta" id="cover-cta" href="#calc">30초 계산기 시작하기 <span class="arr">↓</span></a>
     <p class="cover-note">바우처·실손보험은 빼고 계산해요</p>
   </section>
 
@@ -531,7 +531,7 @@
 
   <!-- 2. 결과 -->
   <section class="hero empty" id="hero">
-    <div class="hero-badge" id="hero-badge">30초 진단</div>
+    <div class="hero-badge" id="hero-badge">30초 계산기</div>
     <div class="hero-cap" id="hero-cap">총급여의 3%가 문턱이에요</div>
     <div class="hero-big" id="hero-big">총급여를 넣어 주세요</div>
     <div class="hero-status" id="hero-status">내 문턱과 예상 세액공제를 바로 계산해 드려요</div>
@@ -753,7 +753,7 @@
     var hero = $('#hero');
     if (!r) {
       hero.className = 'hero empty';
-      $('#hero-badge').textContent = '30초 진단';
+      $('#hero-badge').textContent = '30초 계산기';
       $('#hero-cap').textContent = '총급여의 3%가 문턱이에요';
       $('#hero-big').textContent = '총급여를 넣어 주세요';
       $('#hero-status').textContent = '내 문턱과 예상 세액공제를 바로 계산해 드려요';
@@ -1004,7 +1004,7 @@
   function resultText(r) {
     if (!r) return '';
     var lines = [];
-    lines.push('[임산부 연말정산 30초 진단]');
+    lines.push('[임산부 연말정산 30초 계산기]');
     lines.push('내 총급여 ' + fmtMan(r.gross) + ' → 3% 문턱 ' + fmtWon(r.threshold));
     lines.push('공제 대상 의료비 ' + fmtWon(r.total) + (r.care > 0 ? ' (조리원비 ' + fmtShort(r.careUsed) + ' 포함)' : ''));
     if (r.shortfall > 0) {
@@ -1085,7 +1085,7 @@
       var r = calc();
       var txt = resultText(r);
       if (navigator.share) {
-        navigator.share({ title: '임산부 연말정산 30초 진단', text: txt, url: 'https://kimddokdi.github.io/ddokdi-helper/tax/' })
+        navigator.share({ title: '임산부 연말정산 30초 계산기', text: txt, url: 'https://kimddokdi.github.io/ddokdi-helper/tax/' })
           .catch(function () {});
       } else {
         fallbackCopy(txt);
