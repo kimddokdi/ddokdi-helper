@@ -1038,16 +1038,20 @@ async function blogTotal(k, id, secret) {
     var b = $('modeBadge');
     var txt = $('modeText');
     var note = $('modeNote');
-    if (state.mode === 'api') {
+    var live = wantApi();
+    if (live) {
       b.className = 'badge api';
       txt.textContent = '실시간 API 모드';
-      note.textContent = '네이버 실측값';
     } else {
       b.className = 'badge';
       txt.textContent = '내장 분석 모드';
-      note.textContent = '추정치 · API 연동 시 실측값';
     }
-    $('hintMode').textContent = state.mode === 'api'
+    if (state.result && state.result.mode && (state.result.mode === 'api') !== live) {
+      note.textContent = state.result.mode === 'api' ? '지금 결과는 실시간 실측값' : '지금 결과는 내장 추정치';
+    } else {
+      note.textContent = live ? '네이버 실측값' : '추정치 · API 연동 시 실측값';
+    }
+    $('hintMode').textContent = live
       ? '실시간 API로 조회합니다 · 응답에 따라 단계가 진행돼요'
       : '내장 분석 모드에서는 2초 안에 끝나요 · 결과는 대략적인 추정치입니다';
   }
@@ -1659,7 +1663,7 @@ async function blogTotal(k, id, secret) {
     settings.mode = settings.mode === 'api' ? 'builtin' : 'api';
     syncSwitch();
     store(K.settings, settings);
-    if (settings.mode === 'builtin') renderMode();
+    renderMode();
   });
   $('saveSet').addEventListener('click', saveSettings);
   $('clearSet').addEventListener('click', function () {
