@@ -876,6 +876,25 @@ async function blogTotal(k, id, secret) {
   };
 
   /* ============ engine ============ */
+  // 문맥이 맞을 때만 붙이는 수식어(세부 시드에서 어색한 조합을 거른다)
+  var COND = {
+    '신청': ['지원', '급여', '보험', '바우처', '혜택', '대출', '청약', '연금', '적금', '산후', '교육', '어린이집', '분양', '카드', '환급'],
+    '조건': ['지원', '자격', '대출', '청약', '보험', '환급', '공제', '혜택', '연금', '카드', '청년'],
+    '계산': ['세금', '정산', '급여', '보험', '대출', '이자', '공제', '환급', '비용', '주차', '배란', '예정일', '할부'],
+    '비교표': ['제품', '가전', '보험', '요금', '브랜드', '기기', '통신'],
+    '전후': ['인테리어', '리모델링', '시공', '다이어트', '운동', '피부', '헤어', '리폼', '정리'],
+    '한 달': ['다이어트', '운동', '공부', '시험', '투자', '적금', '영양제', '루틴', '습관'],
+    '3개월': ['다이어트', '운동', '공부', '시험', '투자', '적금', '영양제', '루틴', '습관']
+  };
+  function comboOK(tpl, seed) {
+    if (tpl.indexOf('{s} ') !== 0) return true;
+    var cues = COND[tpl.slice(4)];
+    if (!cues) return true;
+    for (var i = 0; i < cues.length; i++) {
+      if (seed.indexOf(cues[i]) !== -1) return true;
+    }
+    return false;
+  }
   function detectDomain(seed) {
     var s = String(seed).toLowerCase();
     for (var i = 0; i < DOMAINS.length; i++) {
@@ -976,7 +995,7 @@ async function blogTotal(k, id, secret) {
     }
     var combos = rich
       ? (COMBOS[dom.id] || COMBOS.generic)
-      : (SHORT[dom.id] || []).map(function (s) { return '{s} ' + s; }).concat(COMBOS.generic);
+      : (SHORT[dom.id] || []).map(function (s) { return '{s} ' + s; }).concat(COMBOS.generic).filter(function (t) { return comboOK(t, seed); });
     combos.forEach(function (t) {
       add(t.replace('{s}', seed), null);
     });
