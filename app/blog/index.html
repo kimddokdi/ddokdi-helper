@@ -809,7 +809,7 @@ async function blogTotal(k, id, secret) {
     ],
     yearend: [
       { name: '경험·후기형', icon: '💬', tpl: ['{k} 직접 해보고 돌려받은 금액', '{k} 놓쳤다가 되찾은 후기'] },
-      { name: '비교·체크리스트형', icon: '✅', tpl: ['{k} 조건 체크리스트 7가지', '{k} 공제 항목 한 번에 비교'] },
+      { name: '비교·체크리스트형', icon: '✅', tpl: ['{k} 체크리스트 7가지', '{k} 항목 한 번에 비교'] },
       { name: '꿀팁·비법형', icon: '💡', tpl: ['{k} 더 받는 방법 5가지', '{k} 회사에서 안 알려주는 팁'] },
       { name: '질문·호기심형', icon: '❓', tpl: ['{k}, 나도 해당될까?', '{k} 왜 어떤 사람은 못 받을까'] },
       { name: '숫자·요약형', icon: '🔢', tpl: ['{k} 3분 정리 (2026 귀속)', '{k} 금액으로 보는 요약'] },
@@ -1731,7 +1731,7 @@ async function blogTotal(k, id, secret) {
     var last = cache[history[0]];
     state.result = last;
     state.mode = last.mode || 'builtin';
-    state.selected = last.items.length ? last.items[0].k : last.seed.k;
+    state.selected = last.items.length ? sortedItems()[0].k : last.seed.k;
     renderMode(); renderHistory(); renderCmp(); renderTitles();
     $('seed').value = last.seed.k;
   } else {
