@@ -80,6 +80,8 @@ h1{flex:1;min-width:0;font-size:17px;font-weight:800;margin:0;letter-spacing:-.0
 .hist{margin-top:13px}
 .hist-h{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 2px;font-size:11.5px;color:var(--sub)}
 .hist-h b{font-size:11.5px;font-weight:800;color:#6b7684}
+.histcl{border:0;background:transparent;color:#b0b8c1;font-size:11px;font-weight:700;padding:0;text-decoration:underline}
+.histcl[hidden]{display:none}
 .hist-empty{font-size:11.5px;color:#b0b8c1;margin:4px 2px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{border:1px solid var(--line);background:var(--card);color:#4e5968;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;
@@ -320,7 +322,7 @@ h1{flex:1;min-width:0;font-size:17px;font-weight:800;margin:0;letter-spacing:-.0
     <!-- ===== tab 1 ===== -->
     <section class="panel active" id="panel-cmp">
       <div class="hist" id="histWrap">
-        <div class="hist-h"><b>최근 검색</b><span id="histCount"></span></div>
+        <div class="hist-h"><b>최근 검색</b><button class="histcl" id="histClear" type="button">전체 지우기</button></div>
         <div class="chips" id="histChips"></div>
         <p class="hist-empty" id="histEmpty">검색하면 여기에 시드 키워드가 쌓여요.</p>
       </div>
@@ -658,28 +660,42 @@ async function blogTotal(k, id, secret) {
 
   /* ============ domain + keyword banks ============ */
   var DOMAINS = [
-    { id: 'pregnancy', name: '임신·출산·육아', ratio: 1.1,
+    { id: 'pregnancy', name: '임신·출산·육아', ratio: 1.1, anchor: '임신',
       trig: ['임신', '임산부', '출산', '육아', '아기', '신생아', '태교', '산후', '조리원', '태동', '입덧', '산모', '예비맘', '이유식', '기저귀', '육아휴직', '배란', '착상', '산전', '태아', '모유', '분유', '수유', '돌잔치'] },
-    { id: 'yearend', name: '연말정산·세금', ratio: 1.25,
+    { id: 'yearend', name: '연말정산·세금', ratio: 1.25, anchor: '연말정산',
       trig: ['연말정산', '소득공제', '세액공제', '의료비', '카드공제', '월세', '인적공제', '종합소득세', '환급', '공제', '원천징수'] },
-    { id: 'finance', name: '재테크·금융', ratio: 0.9,
+    { id: 'finance', name: '재테크·금융', ratio: 0.9, anchor: '재테크',
       trig: ['재테크', '주식', 'etf', '적금', '예금', '파킹', '연금', '청약', '대출', '투자', '배당', 'isa', '코인', '금리', '펀드', '채권', '달러'] },
-    { id: 'living', name: '리빙·살림·인테리어', ratio: 1.15,
+    { id: 'living', name: '리빙·살림·인테리어', ratio: 1.15, anchor: '인테리어',
       trig: ['리빙', '살림', '인테리어', '수납', '정리', '청소', '원룸', '신혼집', '가구', '커튼', '이사', '도배', '욕실', '주방', '침실', '드레스룸', '베란다', '원룸텔'] },
-    { id: 'appliance', name: '가전·생활가전', ratio: 1.05,
+    { id: 'appliance', name: '가전·생활가전', ratio: 1.05, anchor: '가전',
       trig: ['가전', '냉장고', '세탁기', '건조기', '에어컨', '청소기', '식기세척기', '정수기', '공기청정기', '제습기', '가습기', '인덕션', '전자레인지', '에어프라이어', '비데', '김치냉장고'] },
-    { id: 'beauty', name: '뷰티·스킨케어', ratio: 1.05,
+    { id: 'beauty', name: '뷰티·스킨케어', ratio: 1.05, anchor: '화장품',
       trig: ['뷰티', '화장품', '스킨', '쿠션', '립', '향수', '선크림', '클렌징', '앰플', '세럼', '네일', '헤어', '피부과'] },
-    { id: 'food', name: '요리·레시피', ratio: 1.1,
+    { id: 'food', name: '요리·레시피', ratio: 1.1, anchor: '레시피',
       trig: ['레시피', '요리', '베이킹', '반찬', '식단', '다이어트식', '김치', '찌개', '밀프렙', '도시락', '간식', '집밥'] },
-    { id: 'health', name: '건강·운동', ratio: 0.95,
+    { id: 'health', name: '건강·운동', ratio: 0.95, anchor: '다이어트',
       trig: ['건강', '다이어트', '운동', '영양제', '유산균', '비타민', '오메가', '혈당', '콜레스테롤', '관절', '수면', '홈트', '스트레칭'] },
-    { id: 'travel', name: '여행·숙소', ratio: 1.1,
+    { id: 'travel', name: '여행·숙소', ratio: 1.1, anchor: '여행',
       trig: ['여행', '숙소', '호텔', '캠핑', '제주', '부산', '오사카', '해외', '호캉스', '렌트카', '항공'] },
-    { id: 'study', name: '취업·자기계발', ratio: 0.85,
+    { id: 'study', name: '취업·자기계발', ratio: 0.85, anchor: '자기계발',
       trig: ['취업', '자소서', '면접', '자격증', '공부', '시험', '토익', '코딩', '이직', '포트폴리오', '노션'] }
   ];
   var GENERIC = { id: 'generic', name: '일반', ratio: 1.0, trig: [] };
+
+  // 도메인 대표 키워드가 아닌 세부 키워드에 붙일 짧은 수식어
+  var SHORT = {
+    pregnancy: ['시기', '준비물', '비용', '주의사항', '종류'],
+    yearend: ['환급', '서류', '한도', '대상'],
+    finance: ['금리', '세금', '한도', '해지', '조건'],
+    living: ['수납', '정리', '비용', '청소', '순서'],
+    appliance: ['전기세', '소음', '청소 방법', '수명', '필터'],
+    beauty: ['순서', '가격', '성분', '후기'],
+    food: ['레시피', '재료', '보관법', '칼로리'],
+    health: ['효과', '시간', '부작용', '권장량'],
+    travel: ['일정', '경비', '준비물', '숙소'],
+    study: ['공부법', '기간', '교재', '비용']
+  };
 
   var BANKS = {
     pregnancy: [
@@ -886,9 +902,9 @@ async function blogTotal(k, id, secret) {
     if (v) return v;
     return 2000 + Math.round(hash01(seed + '|vol') * 16000);
   }
-  function comboVolume(seed, seedVol, k) {
-    var f = 0.05 + 0.32 * hash01(seed + '|' + k);
-    return Math.max(40, Math.round(seedVol * f));
+  function comboVolume(seed, seedVol, k, rich) {
+    var f = rich ? (0.05 + 0.32 * hash01(seed + '|' + k)) : (0.03 + 0.16 * hash01(seed + '|' + k));
+    return Math.max(30, Math.round(seedVol * f));
   }
   function docsFor(k, vol, dom) {
     var u = hash01(k + '#docs');
@@ -939,18 +955,36 @@ async function blogTotal(k, id, secret) {
     }
     var seedVol = seedVolumeOf(seed);
     add(seed, seedVol);
-    (BANKS[dom.id] || []).forEach(function (row) {
-      var p = row.split('|');
-      add(p[0], parseInt(p[1], 10) || null);
-    });
-    (COMBOS[dom.id] || COMBOS.generic).forEach(function (t) {
+    var cseed = seed.replace(/\s+/g, '');
+    var rich = !!(dom.anchor && cseed === dom.anchor);
+    var bank = BANKS[dom.id] || [];
+    if (rich) {
+      bank.forEach(function (row) {
+        var p = row.split('|');
+        add(p[0], parseInt(p[1], 10) || null);
+      });
+    } else {
+      var tokens = seed.split(/\s+/).filter(function (t) { return t.length >= 2; });
+      bank.forEach(function (row) {
+        var p = row.split('|');
+        var hit = false;
+        for (var i = 0; i < tokens.length; i++) {
+          if (p[0].indexOf(tokens[i]) !== -1) { hit = true; break; }
+        }
+        if (hit) add(p[0], parseInt(p[1], 10) || null);
+      });
+    }
+    var combos = rich
+      ? (COMBOS[dom.id] || COMBOS.generic)
+      : (SHORT[dom.id] || []).map(function (s) { return '{s} ' + s; }).concat(COMBOS.generic);
+    combos.forEach(function (t) {
       add(t.replace('{s}', seed), null);
     });
     (acKeys || []).forEach(function (k) { add(k, null); });
 
     var items = [];
     pool.forEach(function (p) {
-      var v = p.vol || comboVolume(seed, seedVol, p.k);
+      var v = p.vol || comboVolume(seed, seedVol, p.k, rich);
       var d = docsFor(p.k, v, dom);
       var it = shapeItem(p.k, v, d, seed, dom, false);
       items.push(it);
@@ -1061,7 +1095,7 @@ async function blogTotal(k, id, secret) {
     var wrap = $('histChips');
     var empty = $('histEmpty');
     wrap.innerHTML = '';
-    $('histCount').textContent = history.length ? history.length + '개' : '';
+    $('histClear').hidden = !history.length;
     if (!history.length) { empty.style.display = 'block'; return; }
     empty.style.display = 'none';
     history.forEach(function (seed) {
@@ -1655,6 +1689,15 @@ async function blogTotal(k, id, secret) {
     cache[state.result.seed.k] = state.result;
     store(K.cache, cache);
   }
+
+  $('histClear').addEventListener('click', function () {
+    history = [];
+    cache = {};
+    store(K.history, history);
+    store(K.cache, cache);
+    renderHistory();
+    toast('최근 검색 기록을 지웠어요');
+  });
 
   $('gear').addEventListener('click', openModal);
   $('closeModal').addEventListener('click', closeModal);
