@@ -448,7 +448,7 @@ h1{flex:1;min-width:0;font-size:17px;font-weight:800;margin:0;letter-spacing:-.0
     </div>
 
     <div class="switchrow">
-      <button class="sw" id="swApi" type="button" role="switch" aria-checked="false"><span></span></button>
+      <button class="sw" id="swApi" type="button" role="switch" aria-checked="false" aria-label="실시간 API 모드"><span></span></button>
       <div class="txt"><b>실시간 API 모드</b>켜면 프록시·API 키로 네이버 실측값을 조회합니다.</div>
     </div>
 
@@ -1021,7 +1021,7 @@ async function blogTotal(k, id, secret) {
     tab: 'cmp',
     mode: 'builtin'
   };
-  var settings = load(K.settings, { mode: 'api', proxy: '', adKey: '', adSecret: '', adCustomer: '', nvId: '', nvSecret: '' });
+  var settings = load(K.settings, { mode: 'builtin', proxy: '', adKey: '', adSecret: '', adCustomer: '', nvId: '', nvSecret: '' });
   var history = load(K.history, []);
   var cache = load(K.cache, {});
   var published = load(K.published, {});
@@ -1542,13 +1542,15 @@ async function blogTotal(k, id, secret) {
   }
   function saveSettings() {
     readForm();
+    if (settings.proxy && settings.mode !== 'api') settings.mode = 'api';
     store(K.settings, settings);
+    syncSwitch();
     closeModal();
-    toast(settings.mode === 'api' && hasApiConfig()
-      ? '저장했어요. 다음 조회부터 실시간 API로 시도합니다.'
-      : '저장했어요. 내장 분석 모드로 동작합니다.');
-    if (settings.mode === 'api' && !hasApiConfig()) {
-      toast('프록시 또는 검색광고 키를 넣어야 실시간 모드가 켜져요.');
+    renderMode();
+    if (settings.mode === 'api' && hasApiConfig()) {
+      toast('저장했어요. 다음 조회부터 실시간 API로 시도합니다.');
+    } else {
+      toast('저장했어요. 내장 분석 모드로 동작합니다.');
     }
   }
 
