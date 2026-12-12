@@ -768,7 +768,7 @@ async function blogTotal(k, id, secret) {
 
   var COMBOS = {
     pregnancy: ['{s} 초기 증상', '{s} 주차별 정리', '{s} 중 주의사항', '{s} 병원비', '{s} 검사 종류',
-      '{s} 준비물', '{s} 비용 정리', '{s} 음식', '{s} 운동', '{s} 후기', '{s} 언제부터', '{s} 지원금'],
+      '{s} 준비물', '{s} 비용 정리', '{s} 중 음식', '{s} 중 운동', '{s} 지원금', '{s} 주차 계산', '{s} 초기 검사'],
     yearend: ['{s} 공제 조건', '{s} 계산', '{s} 서류', '{s} 환급', '{s} 한도', '{s} 놓친 공제',
       '{s} 대상', '{s} 신청 방법', '{s} 2026', '{s} 예시', '{s} 주의사항', '{s} 회사 제출'],
     finance: ['{s} 비교', '{s} 금리', '{s} 단점', '{s} 세금', '{s} 초보', '{s} 추천',
@@ -780,13 +780,13 @@ async function blogTotal(k, id, secret) {
     beauty: ['{s} 추천', '{s} 순서', '{s} 가격', '{s} 후기', '{s} 민감성', '{s} 건성',
       '{s} 지성', '{s} 초보', '{s} 비교', '{s} 관리법', '{s} 주기', '{s} 성분'],
     food: ['{s} 레시피', '{s} 재료', '{s} 칼로리', '{s} 보관법', '{s} 간단', '{s} 아이 반찬',
-      '{s} 다이어트', '{s} 비율', '{s} 실패', '{s} 시간', '{s} 대체 재료'],
+      '{s} 다이어트', '{s} 비율', '{s} 시간', '{s} 대체 재료', '집밥 {s}', '자취 {s}', '{s} 양념', '{s} 순서'],
     health: ['{s} 효과', '{s} 시간', '{s} 추천', '{s} 부작용', '{s} 하루 권장량', '{s} 음식',
-      '{s} 운동', '{s} 초보', '{s} 비교', '{s} 주의사항', '{s} 3개월'],
+      '{s} 운동', '{s} 초보', '{s} 비교', '{s} 주의사항', '{s} 3개월', '{s} 같이 먹으면', '{s} 아침', '{s} 한 달 후기'],
     travel: ['{s} 일정', '{s} 경비', '{s} 준비물', '{s} 숙소', '{s} 코스', '{s} 2박3일',
-      '{s} 아이와', '{s} 비수기', '{s} 예약', '{s} 교통', '{s} 후기'],
+      '{s} 아이와', '{s} 비수기', '{s} 예약', '{s} 교통', '{s} 3박4일', '{s} 당일치기', '{s} 비용 정리', '{s} 맛집'],
     study: ['{s} 공부법', '{s} 기간', '{s} 교재', '{s} 합격 후기', '{s} 준비물', '{s} 일정',
-      '{s} 초보', '{s} 비용', '{s} 인강', '{s} 노트', '{s} 3개월', '{s} 계획'],
+      '{s} 초보', '{s} 비용', '{s} 인강', '{s} 노트', '{s} 3개월', '{s} 계획', '{s} 독학', '{s} 공부 순서', '{s} 하루 계획'],
     generic: ['{s} 방법', '{s} 후기', '{s} 가격', '{s} 비교', '{s} 추천', '{s} 순위', '{s} 주의사항',
       '{s} 준비물', '{s} 초보', '{s} 셀프', '{s} 비용', '{s} 장단점', '{s} 실패', '{s} 꿀팁',
       '{s} 체크리스트', '{s} 시작 시기', '{s} 3개월', '{s} 한 달', '{s} 전후', '{s} 최신',
@@ -931,8 +931,10 @@ async function blogTotal(k, id, secret) {
     function add(k, vol) {
       if (!k) return;
       k = String(k).replace(/\s+/g, ' ').trim();
-      if (!k || k.length > 42 || seen[k]) return;
-      seen[k] = 1;
+      if (!k || k.length > 42) return;
+      var key = k.replace(/\s+/g, '');
+      if (seen[key]) return;
+      seen[key] = 1;
       pool.push({ k: k, vol: vol });
     }
     var seedVol = seedVolumeOf(seed);
@@ -944,11 +946,6 @@ async function blogTotal(k, id, secret) {
     (COMBOS[dom.id] || COMBOS.generic).forEach(function (t) {
       add(t.replace('{s}', seed), null);
     });
-    if (dom.id !== 'generic') {
-      ['후기', '비교', '정리', '체크리스트', '초보', '추천'].forEach(function (m) {
-        add(seed + ' ' + m, null);
-      });
-    }
     (acKeys || []).forEach(function (k) { add(k, null); });
 
     var items = [];
@@ -1133,11 +1130,11 @@ async function blogTotal(k, id, secret) {
         '<div class="satbar"><i class="' + g.cls + '" style="width:' + w.toFixed(1) + '%"></i></div>' +
         '<div class="tagrow"><span class="tag ' + it.tag.cls + '">' + it.tag.text + '</span>' +
         (it.estDocs ? '<span class="tag est">문서수 추정</span>' : '') +
-        '<span class="tag">클릭해서 제목 뽑기 →</span></div>' +
+        '</div>' +
         '</article>';
     });
     $('kwList').innerHTML = html;
-    $('listCount').textContent = list.length + '개 · 클릭하면 제목 추천';
+    $('listCount').textContent = list.length + '개 · 카드를 누르면 제목 추천으로';
     $('listTitle').textContent = state.sort === 'vol' ? '검색량 높은 순' : (state.sort === 'sat' ? '포화지수 낮은 순' : '롱테일 우선');
 
     // pending
